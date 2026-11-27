@@ -7,16 +7,17 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage[section]{placeins}
 \usepackage[margin=2.4cm]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
-% Theorem environments
+% Theorem environments (independent numbering matching README and figures)
 \theoremstyle{plain}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
 
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
@@ -272,11 +273,12 @@ Applying~\eqref{eq:DeltaH_psi} to $\psi(u) = u^{-s/2}$ recovers the classical ei
 \DeltaH \zeta_{L_z}(s) = \frac{s(s-2)}{4}\,\zeta_{L_z}(s), \qquad s > 2,
 \]
 where term-by-term differentiation is justified by uniform absolute convergence on compact subsets of $\HH$ for $s > 2$. Since $\Fcal_s(L_z) = (s\partial_s - 1)\zeta_{L_z}(s)$ and $\DeltaH$ commutes with $\partial_s$, we obtain
-\[
-\DeltaH \Fcal_s(L_z) = (s\partial_s - 1)\!\left(\frac{s(s-2)}{4}\zeta_{L_z}(s)\right)
-= \frac{s^2}{4}\Bigl(\zeta_{L_z}(s) + (s-2)\partial_s\zeta_{L_z}(s)\Bigr)
+\begin{align*}
+\DeltaH \Fcal_s(L_z)
+&= (s\partial_s - 1)\!\left(\frac{s(s-2)}{4}\zeta_{L_z}(s)\right) \\
+&= \frac{s^2}{4}\Bigl(\zeta_{L_z}(s) + (s-2)\partial_s\zeta_{L_z}(s)\Bigr)
 = \frac{s^2}{4}\sump_{p \in L_z} \frac{1 - (s-2)\log|p|}{|p|^s},
-\]
+\end{align*}
 which proves~\eqref{eq:DeltaH_Fs}.
 
 Next, consider the elliptic M\"obius transformation $T(z) = -\frac{1}{z+1} \in \PSL(2,\Z)$, which fixes $z_0 = e^{i\pi/3}$ and satisfies $T'(z_0) = (z_0+1)^{-2} = e^{2\pi i/3}$. Because $L_{T(z)}$ is a rotation of $L_z$, we have $\Fcal_s(L_{T(z)}) = \Fcal_s(L_z)$ identically on $\HH$. Passing to first and second derivatives at $z_0$, the differential $dT_{z_0}$ acts on $T_{z_0}\HH \cong \R^2$ as a rotation by $2\pi/3$. The only $\Z_3$-invariant vector in $\R^2$ is $0$, so $\nabla\Fcal_s(z_0) = 0$; the only $\Z_3$-invariant symmetric $2\times 2$ matrices are scalar multiples of $I_2$, so $\Hess\Fcal_s(z_0) = \lambda I_2$. Taking the trace gives $2\lambda = \partial_{xx}\Fcal_s(z_0) + \partial_{yy}\Fcal_s(z_0) = y_0^{-2}\DeltaH\Fcal_s(z_0) = \frac{4}{3}\DeltaH\Fcal_s(\Atwo)$, yielding~\eqref{eq:Hess_A2}.
@@ -298,11 +300,10 @@ Clearly $H(s)$ and $\widetilde{H}(s)$ have identical sign. Differentiating $\wid
 \widetilde{H}'(s) = -6\log\ell + \sum_{k \ge 3} r_{\Atwo}(k)\,k^{-s/2}\!\left[-\log(\ell\sqrt{k}) + \tfrac{1}{2}\log k \cdot \bigl((s-2)\log(\ell\sqrt{k}) - 1\bigr)\right].
 \]
 Here $-6\log\ell = -\frac{3}{2}\ln(4/3) < -0.43152$, whereas for $s \ge 15.8$ and $k \ge 3$, every bracketed term is bounded above by $\frac{1}{2}(s_0-2)(\log(\ell\sqrt{k}))^2 \le 7(\log(2\sqrt{k}))^2$, and $k^{-s/2} \le k^{-7.9}$. Using $r_{\Atwo}(3) = r_{\Atwo}(4) = 6$ and Lemma~\ref{lem:voronoi} below for $k \ge 7$, the entire sum over $k \ge 3$ is strictly smaller than $0.004$. Thus $\widetilde{H}'(s) < -0.42 < 0$ everywhere on $[15.8, s_0]$, proving uniqueness of the root $s_{\mathrm{loc}} \in [15.8, s_0]$. Evaluating rigorous 50-digit enclosures of $H(s)$ with cutoff $k_{\mathrm{cut}} = 300$ and the Voronoi--Stieltjes tail bound (see \texttt{code/verify\_all\_theorems.py}) certifies
-\[
-H(15.88472999430674) \in [3.539\times 10^{-15},\, 3.913\times 10^{-15}] > 0,
-\quad
-H(15.88472999430679) \in [-3.279\times 10^{-15},\, -2.905\times 10^{-15}] < 0,
-\]
+\begin{align*}
+H(15.88472999430674) &\in [3.539\times 10^{-15},\, 3.913\times 10^{-15}] > 0, \\
+H(15.88472999430679) &\in [-3.279\times 10^{-15},\, -2.905\times 10^{-15}] < 0,
+\end{align*}
 establishing~\eqref{eq:s_loc_bracket}. By monotonicity on $[15.8, s_0]$ and Part~(i) on $(s_0,\infty)$, we have $H(s) < 0$ for all $s > s_{\mathrm{loc}}$.
 \end{proof}
 
@@ -570,8 +571,9 @@ There exists a unique critical exponent $s_{\mathrm{global}} \approx 14.888016$ 
 \end{enumerate}
 \end{conjecture}
 
+\FloatBarrier
 \section*{Data Availability Statement}
-All verification scripts, 50-digit analytical certificates, figure generation scripts, and numerical datasets supporting the findings of this study are openly available at \url{https://github.com/moyu474/betermin-conjecture-disproof} and permanently archived on Zenodo at \href{https://doi.org/10.5281/zenodo.24585656}{\texttt{https://doi.org/10.5281/zenodo.24585656}}.
+All verification scripts, 50-digit analytical certificates, figure generation scripts, and numerical datasets supporting the findings of this study are openly available at \url{https://github.com/moyu474/betermin-conjecture-disproof} and permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.24585656}.
 
 \section*{Acknowledgments}
 During the preparation of this work, the author utilized AI-assisted tools for exploratory literature search, verification script drafting, and manuscript typesetting assistance. All mathematical derivations, proofs, analytical error bounds, and numerical certificates were independently verified by the author, who takes full responsibility for the accuracy and integrity of the content.
