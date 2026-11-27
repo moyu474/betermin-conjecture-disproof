@@ -2,6 +2,8 @@
 
 **反驳 Bétermin (2023, *Journal of Physics A*) 关于二维 Epstein Zeta 导数泛函的猜想与陡峭 Lennard–Jones 势的三角晶格最优性崩溃**
 
+> **Author / 作者:** Dajun Sun (Yangzhou University) · ORCID: [`0009-0003-4017-4419`](https://orcid.org/0009-0003-4017-4419) · Zenodo DOI: [`10.5281/zenodo.24585656`](https://doi.org/10.5281/zenodo.24585656)
+>
 > **Read the paper online / 在线阅读论文:** [GitHub Pages (HTML + KaTeX)](https://moyu474.github.io/betermin-conjecture-disproof/) · [Compiled PDF (`paper/paper_preview.pdf`)](paper/paper_preview.pdf) · [LaTeX Source (`paper/main.tex`)](paper/main.tex)
 
 ---
@@ -85,7 +87,18 @@ Along every steep-potential ray $`\alpha = \gamma\beta`$ ($`\gamma > 1`$), $`\li
 
 ## Citation / 引用
 
-If you use this material, please cite the repository together with the arXiv preprint of the manuscript once it is posted. The manuscript's `\author` field is intentionally left as a placeholder and should be filled in by the authors before submission.
+If you use this manuscript, proofs, or verification code, please cite:
+
+```bibtex
+@misc{Sun2026BeterminDisproof,
+  author       = {Sun, Dajun},
+  title        = {Disproof of B{\'e}termin's Conjecture on the Derivative Functional of the Two-Dimensional Epstein Zeta Function and Sharp Breakdown of Triangular Optimality for Steep Lennard--Jones Potentials},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24585656},
+  url          = {https://github.com/moyu474/betermin-conjecture-disproof}
+}
+```
 
 ---
 

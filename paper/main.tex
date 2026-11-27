@@ -43,7 +43,9 @@
 \title{\bfseries Disproof of B\'etermin's Conjecture on the Derivative Functional of the Two-Dimensional Epstein Zeta Function and Sharp Breakdown of Triangular Optimality for Steep Lennard--Jones Potentials}
 
 \author{
-  \normalsize Manuscript prepared for submission to \emph{Journal of Physics A: Mathematical and Theoretical} / \texttt{arXiv:math-ph}
+  Dajun Sun\\[4pt]
+  \small Yangzhou University, Yangzhou, China\\
+  \small Email: \texttt{moyu474qwq@163.com} \quad|\quad ORCID: \href{https://orcid.org/0009-0003-4017-4419}{\texttt{0009-0003-4017-4419}}
 }
 \date{\today}
 
@@ -468,7 +470,7 @@ This proves~\eqref{eq:rhom_vs_A2_steep}. Therefore, for every $V \in (\frac{\sqr
 \section{Numerical Verification, Phase Diagrams, and Tables}
 \label{sec:numerics}
 
-All analytical enclosures, phase transitions, and tables in this work are independently reproducible using the zero-dependency Python~3 verification suite \texttt{code/verify\_all\_theorems.py}, which combines 50-digit \texttt{Decimal} arithmetic with the rigorous Voronoi--Stieltjes tail bounds of Lemma~\ref{lem:voronoi}.
+All analytical enclosures, phase transitions, and tables in this work are independently reproducible using the zero-dependency Python~3 verification suite \texttt{code/verify\_all\_theorems.py}, which combines 50-digit \texttt{Decimal} arithmetic with the rigorous Voronoi--Stieltjes tail bounds of Lemma~\ref{lem:voronoi}. The complete codebase, numerical certificates, and vector figure generators are openly archived at \url{https://github.com/moyu474/betermin-conjecture-disproof} (Zenodo archive: \href{https://doi.org/10.5281/zenodo.24585656}{\texttt{doi:10.5281/zenodo.24585656}}).
 
 \begin{figure}[t]
 \centering
@@ -567,6 +569,12 @@ There exists a unique critical exponent $s_{\mathrm{global}} \approx 14.888016$ 
 \item[(ii)] For $s > s_{\mathrm{global}}$, the unique minimizer of $\Fcal_s$ (up to rotation) is a strictly rhombic lattice $L_{e^{i\theta^*(s)}}$ with $\theta^*(s) \in (\theta_c, \pi/2)$ strictly increasing in $s$ and obeying the asymptotic law~\eqref{eq:delta_asym} as $s \to \infty$.
 \end{enumerate}
 \end{conjecture}
+
+\section*{Data Availability Statement}
+All verification scripts, 50-digit analytical certificates, figure generation scripts, and numerical datasets supporting the findings of this study are openly available at \url{https://github.com/moyu474/betermin-conjecture-disproof} and permanently archived on Zenodo at \href{https://doi.org/10.5281/zenodo.24585656}{\texttt{https://doi.org/10.5281/zenodo.24585656}}.
+
+\section*{Acknowledgments}
+During the preparation of this work, the author utilized AI-assisted tools for exploratory literature search, verification script drafting, and manuscript typesetting assistance. All mathematical derivations, proofs, analytical error bounds, and numerical certificates were independently verified by the author, who takes full responsibility for the accuracy and integrity of the content.
 
 % ============================================================================
 \appendix

@@ -198,13 +198,13 @@ def build_html_and_pdf():
 
     label_map = {}
 
-    # 1. Sections & appendix (brace-balanced)
+    # 1. Sections, unnumbered \section*{}, & appendix (brace-balanced)
     sec_num = 0
     in_app = False
     out = []
     pos = 0
     while pos < len(body):
-        m = re.search(r"(\\appendix\b|\\section\{)", body[pos:])
+        m = re.search(r"(\\appendix\b|\\section(\*?)\{)", body[pos:])
         if not m:
             out.append(body[pos:])
             break
@@ -214,16 +214,19 @@ def build_html_and_pdf():
             sec_num = 0
             pos = pos + m.end()
         else:
+            is_star = m.group(2) == "*"
             title, next_p = extract_braced(body, pos + m.end() - 1)
-            sec_num += 1
-            sec_id = chr(ord("A") + sec_num - 1) if in_app else str(sec_num)
-            # Check for immediately following \label{...}
-            lm = re.match(r"\s*\\label\{([^}]+)\}", body[next_p:])
-            if lm:
-                label_map[lm.group(1)] = sec_id
-                next_p += lm.end()
-            prefix = f"Appendix {sec_id}." if in_app else f"{sec_id}."
-            out.append(f"<h2>{prefix} {title}</h2>")
+            if is_star:
+                out.append(f"<h2>{title}</h2>")
+            else:
+                sec_num += 1
+                sec_id = chr(ord("A") + sec_num - 1) if in_app else str(sec_num)
+                lm = re.match(r"\s*\\label\{([^}]+)\}", body[next_p:])
+                if lm:
+                    label_map[lm.group(1)] = sec_id
+                    next_p += lm.end()
+                prefix = f"Appendix {sec_id}." if in_app else f"{sec_id}."
+                out.append(f"<h2>{prefix} {title}</h2>")
             pos = next_p
     body = "".join(out)
 
@@ -475,6 +478,13 @@ def build_html_and_pdf():
     body = replace_cmd_with_arg(body, "textbf", lambda a: f"<b>{a}</b>")
     body = replace_cmd_with_arg(body, "emph", lambda a: f"<em>{a}</em>")
     body = replace_cmd_with_arg(body, "texttt", lambda a: f"<code>{a.replace(chr(92) + '_', '_')}</code>")
+    body = replace_cmd_with_arg(body, "url", lambda a: f'<a href="{a}">{a}</a>')
+    # Handle \href{url}{label}
+    while "\\href{" in body:
+        hi = body.index("\\href{")
+        u, p1 = extract_braced(body, hi + len("\\href"))
+        lbl, p2 = extract_braced(body, p1)
+        body = body[:hi] + f'<a href="{u}">{lbl}</a>' + body[p2:]
 
     # Paragraphs
     blocks = re.split(r"\n\s*\n", body.strip())
@@ -609,7 +619,13 @@ def build_html_and_pdf():
 </head>
 <body>
   <h1 class="title">{title_html}</h1>
-  <div class="meta">Manuscript prepared for submission to <em>Journal of Physics A: Mathematical and Theoretical</em> / <code>arXiv:math-ph</code><br/>Compiled preview edition &mdash; LaTeX source in <code>paper/main.tex</code></div>
+  <div class="meta">
+    <b>Dajun Sun</b><br/>
+    Yangzhou University, Yangzhou, China<br/>
+    Email: <a href="mailto:moyu474qwq@163.com"><code>moyu474qwq@163.com</code></a> &nbsp;|&nbsp;
+    ORCID: <a href="https://orcid.org/0009-0003-4017-4419"><code>0009-0003-4017-4419</code></a> &nbsp;|&nbsp;
+    Zenodo: <a href="https://doi.org/10.5281/zenodo.24585656"><code>10.5281/zenodo.24585656</code></a>
+  </div>
   {body_html}
   {refs_html}
 </body>

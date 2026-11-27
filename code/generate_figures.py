@@ -12,7 +12,54 @@ Uses ONLY the Python 3 standard library.
 
 import json
 import math
+import os
+import subprocess
+import tempfile
 from pathlib import Path
+
+
+def _find_headless_browser():
+    for p in (
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    ):
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def _svg_to_exact_vector_pdf(svg_path: Path, pdf_path: Path, width: float, height: float) -> bool:
+    """Use headless Chromium to emit an exact-dimension single-page vector PDF
+    preserving embedded Times fonts and Unicode Greek glyphs."""
+    browser = _find_headless_browser()
+    if not browser:
+        return False
+    svg_text = svg_path.read_text(encoding="utf-8")
+    html_doc = (
+        "<!DOCTYPE html><html><head><meta charset='utf-8'><style>"
+        f"@page {{ size: {width}px {height}px; margin: 0; }}"
+        f"html, body {{ margin: 0; padding: 0; width: {width}px; height: {height}px; overflow: hidden; background: #fff; }}"
+        f"svg {{ display: block; width: {width}px; height: {height}px; }}"
+        f"</style></head><body>{svg_text}</body></html>"
+    )
+    with tempfile.TemporaryDirectory() as td:
+        hp = Path(td) / "fig.html"
+        hp.write_text(html_doc, encoding="utf-8")
+        subprocess.run(
+            [
+                browser,
+                "--headless=new",
+                "--disable-gpu",
+                "--no-pdf-header-footer",
+                f"--print-to-pdf={pdf_path}",
+                hp.resolve().as_uri(),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    return True
 
 
 class VectorCanvas:
@@ -244,6 +291,8 @@ class VectorCanvas:
 
     def save(self, svg_path: Path, pdf_path: Path):
         svg_path.write_text("\n".join(self.svg) + "\n</svg>\n", encoding="utf-8")
+        if _svg_to_exact_vector_pdf(svg_path, pdf_path, self.w, self.h):
+            return
 
         stream = ("\n".join(self.pdf_cmds) + "\n").encode("latin-1")
         objs = [
