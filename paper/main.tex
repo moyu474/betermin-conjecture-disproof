@@ -1,0 +1,586 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% Macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Atwo}{\mathsf{A}_2}
+\newcommand{\Ztwo}{\mathbb{Z}^2}
+\newcommand{\Lcal}{\mathcal{L}_2}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\DeltaH}{\Delta_{\mathbb{H}}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\sump}{\sideset{}{'}\sum}
+
+\numberwithin{equation}{section}
+
+\title{\bfseries Disproof of B\'etermin's Conjecture on the Derivative Functional of the Two-Dimensional Epstein Zeta Function and Sharp Breakdown of Triangular Optimality for Steep Lennard--Jones Potentials}
+
+\author{
+  \normalsize Manuscript prepared for submission to \emph{Journal of Physics A: Mathematical and Theoretical} / \texttt{arXiv:math-ph}
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In \emph{J.\ Phys.\ A: Math.\ Theor.}\ \textbf{56} (2023), 145204, B\'etermin proposed a computer-assisted method for establishing the optimality of the two-dimensional triangular lattice $\Atwo$ for Lennard--Jones type potentials $f(r) = a r^{-\alpha} - b r^{-\beta}$ ($2 < \beta < \alpha$), and stated Conjecture~1 asserting that for all $s > 2$, $\Atwo$ is the unique minimizer among unit-density planar lattices of the derivative functional
+\[
+\Fcal_s(L) := -\sump_{p \in L} \frac{s \log |p| + 1}{|p|^s} = s\,\partial_s \zeta_L(s) - \zeta_L(s).
+\]
+Equivalently, this conjecture asserts that the Epstein zeta quotient $\Qcal_{\alpha,\beta}(L) := (\zeta_L(\alpha)-\zeta_{\Atwo}(\alpha))/(\zeta_L(\beta)-\zeta_{\Atwo}(\beta))$ satisfies $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ for all $2 < \beta < \alpha$ and all unit-density lattices $L \neq \Atwo$, which would ensure triangular optimality at the fixed-volume upper bound $V = (a\alpha / (b\beta))^{2/(\alpha-\beta)}$.
+
+We disprove Conjecture~1 and its equivalent quotient inequality in three complementary ways. First, using the hyperbolic Laplacian eigenvalue equation for real-analytic Eisenstein series, we give an elementary three-line, computer-free proof that $\Atwo$ fails to be even a \emph{local} minimizer of $\Fcal_s$ for all $s > 2 + 4/\ln(4/3) \approx 15.904238$---in fact it is a strict local maximizer---and certify the exact local instability threshold $s_{\mathrm{loc}} \in (15.88472999430674, 15.88472999430679)$. Second, via an explicit single-shell Voronoi--Stieltjes bound, we prove analytically that the square lattice $\Ztwo$ satisfies $\Fcal_s(\Ztwo) < -4 < \Fcal_s(\Atwo)$ for all $s \ge 17$ (and $\Fcal_s(\Ztwo) < \Fcal_s(\Atwo)$ for all $s \ge 16$), with certified crossing $s_{\Ztwo} \in (15.86947892641648, 15.86947892641661)$. Third, we show that $\Ztwo$ is itself a saddle point for all $s \ge 8$, that global optimality of $\Atwo$ actually breaks down earlier via a first-order transition to a rhombic lattice at $s_{\mathrm{global}} \approx 14.888016$ ($\theta_c \approx 69.178^\circ$), and that the optimal rhombic angle approaches $\pi/2$ asymptotically as $\frac{\pi}{2} - \theta^*(s) \sim \sqrt{(s\ln 2 - 2)\,2^{-s/2}}$ as $s \to \infty$.
+
+Consequently, $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ fails for every pair $16 \le \beta < \alpha$, and in fact for \emph{every} fixed attractive exponent $\beta > 2$ once $\alpha$ is sufficiently large---including the classical van der Waals case $\beta = 6$ (failing at $\alpha = 32$ for a rhombic lattice and $\alpha = 44$ for $\Ztwo$) and the $2{:}1$ Mie potential $(22,11)$ and $(24,12)$. Finally, we prove that along every steep-potential ray $\alpha = \gamma\beta$ ($\gamma > 1$), the fixed-volume triangular optimality threshold satisfies $\limsup_{\beta\to\infty} V_{\gamma\beta,\beta} \le \sqrt{3}/2 < 1$, clarifying the geometric mechanism behind the failure of the $V = 1$ surrogate criterion without contradicting free-density triangular crystallization.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 74G65, 82B20, 52C15, 11M41.\\
+\textbf{Keywords:} Lennard--Jones potential, Epstein zeta function, crystallization, triangular lattice, rhombic phase transition, hyperbolic Laplacian.
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Understanding why interacting particles self-assemble into periodic crystal structures---the \emph{Crystallization Conjecture}~\cite{BlancLewin2015,Theil2006,HeitmannRadin1980}---is a central problem in mathematical physics. Even when periodicity is assumed and one restricts attention to two-dimensional Bravais lattices
+\[
+\Lcal := \bigl\{\Z u \oplus \Z v \subset \R^2 : (u,v) \text{ is a basis of } \R^2\bigr\},
+\qquad
+\Lcal(V) := \bigl\{L \in \Lcal : \operatorname{covol}(L) = V\bigr\},
+\]
+determining the ground-state lattice for non-monotone, competing attractive--repulsive potentials of Mie--Lennard--Jones type~\cite{Mie1903,LennardJones1924},
+\begin{equation}\label{eq:LJ}
+f_{\alpha,\beta}^{a,b}(r) := \frac{a}{r^\alpha} - \frac{b}{r^\beta},
+\qquad 2 < \beta < \alpha,\quad a,b > 0,
+\end{equation}
+presents substantial analytical difficulties~\cite{BeterminZhang2015,Betermin2016SIAM,Betermin2018Local,BeterminPetrache2019,LuoWei2025JEMS}. For any $L \in \Lcal$, the energy per particle is given in terms of the two-dimensional Epstein zeta function $\zeta_L(s) := \sump_{p \in L} |p|^{-s}$ ($s > 2$, where the prime omits $p = 0$) by
+\[
+E_{f_{\alpha,\beta}^{a,b}}[L] := \sump_{p \in L} f_{\alpha,\beta}^{a,b}(|p|) = a\,\zeta_L(\alpha) - b\,\zeta_L(\beta).
+\]
+By the classical theorem of Rankin, Cassels, Ennola, and Diananda~\cite{Rankin1953,Cassels1959,Ennola1964,Diananda1964} (and Montgomery's theta-function theorem~\cite{Montgomery1988}), the unit-density triangular (hexagonal) lattice
+\begin{equation}\label{eq:A2}
+\Atwo := \ell\left[\Z(1,0) \oplus \Z\!\left(\tfrac{1}{2},\tfrac{\sqrt{3}}{2}\right)\right],
+\qquad \ell := \left(\frac{4}{3}\right)^{1/4} = \sqrt{\frac{2}{\sqrt{3}}},
+\end{equation}
+is the unique minimizer (up to rotation) of $L \mapsto \zeta_L(s)$ on $\Lcal(1)$ for every $s > 2$.
+
+For competing Lennard--Jones energies, scaling $a = 1$ and $b = \alpha/\beta$ places the unique minimum of $f_{\alpha,\beta}(r) := r^{-\alpha} - \frac{\alpha}{\beta} r^{-\beta}$ at $r = 1$. B\'etermin~\cite{Betermin2023JPA} observed that any free-density global minimizer of $E_{f_{\alpha,\beta}}$ has covolume $V \le 1$, and that $\sqrt{V}\Atwo$ uniquely minimizes $E_{f_{\alpha,\beta}}$ in $\Lcal(V)$ for all $0 < V \le V_{\alpha,\beta}$, where
+\begin{equation}\label{eq:Vab}
+V_{\alpha,\beta} := \left(\frac{\beta}{\alpha}\,\inf_{L \in \Lcal(1)\setminus\{\Atwo\}} \Qcal_{\alpha,\beta}(L)\right)^{\!\frac{2}{\alpha-\beta}},
+\qquad
+\Qcal_{\alpha,\beta}(L) := \frac{\zeta_L(\alpha) - \zeta_{\Atwo}(\alpha)}{\zeta_L(\beta) - \zeta_{\Atwo}(\beta)}.
+\end{equation}
+Thus the condition $V_{\alpha,\beta} \ge 1$---equivalently, $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ for all $L \in \Lcal(1)\setminus\{\Atwo\}$---simultaneously proves global optimality of a triangular lattice at free density and fixed-density triangular optimality for all $0 < V \le (a\alpha/(b\beta))^{2/(\alpha-\beta)}$ (Proposition~1.2 of~\cite{Betermin2023JPA}). Using a computer-assisted grid method, B\'etermin rigorously verified $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ for $(\alpha,\beta) = (12,6)$ and for the van der Waals family $(\alpha,6)$ with $\alpha \in \{14,16,18,20,22,24\}$.
+
+To extend this criterion uniformly to all exponents $2 < \beta < \alpha$, B\'etermin noted in~\cite[\S2.3]{Betermin2023JPA} that the inequality $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ holds for all $2 < \beta < \alpha$ if and only if $s \mapsto (\zeta_L(s)-\zeta_{\Atwo}(s))/s$ is strictly increasing on $(2,\infty)$ for every $L \in \Lcal(1)\setminus\{\Atwo\}$. Differentiating with respect to $s$,
+\begin{equation}\label{eq:deriv_equiv}
+\frac{d}{ds}\!\left(\frac{\zeta_L(s) - \zeta_{\Atwo}(s)}{s}\right)
+= \frac{\Fcal_s(L) - \Fcal_s(\Atwo)}{s^2},
+\end{equation}
+led directly to the following open conjecture~\cite[Conjecture~1]{Betermin2023JPA}:
+
+\begin{conjecture}[B\'etermin, 2023~\cite{Betermin2023JPA}]
+\label{conj:betermin}
+For all $s > 2$, $\Atwo$ is the unique minimizer, among the two-dimensional lattices of unit density, of
+\begin{equation}\label{eq:Fs_def}
+\Fcal_s(L) := -\sump_{p \in L} \frac{s\log|p| + 1}{|p|^s}.
+\end{equation}
+\end{conjecture}
+
+In~\cite[Thm.~1.2.B.2]{Betermin2016SIAM}, B\'etermin had previously established that Conjecture~\ref{conj:betermin} holds on the interval $2 < s < 2(\psi^{-1}(\log\pi)-1) \approx 5.25$, while leaving the range $s \ge 5.25$ open. Notice that the pair potential $r \mapsto -(s\log r + 1)r^{-s}$ is a smooth one-well potential with unique global minimum $-1$ at $r = 1$.
+
+\medskip
+\noindent\textbf{Main results.}
+In this work we prove that Conjecture~\ref{conj:betermin} and the associated quotient inequality $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ are \emph{false}. More than merely exhibiting an isolated counterexample, we determine the exact local, global, and asymptotic phase structure of $\Fcal_s$ and the sharp hard-disk limit of $V_{\alpha,\beta}$.
+
+We parametrize unit-density lattices (up to rotation) by $z = x + iy$ in the upper half-plane $\HH = \{z \in \C : y > 0\}$ via
+\begin{equation}\label{eq:Lz}
+L_z := y^{-1/2}\bigl(\Z \oplus z\Z\bigr) \in \Lcal(1),
+\end{equation}
+where $\Atwo = L_{z_0}$ with $z_0 = e^{i\pi/3} = \frac{1}{2} + i\frac{\sqrt{3}}{2}$, the square lattice is $\Ztwo = L_i$, and the standard half-fundamental domain of $\PSL(2,\Z)$ (augmented by reflection $x \mapsto -x$) is
+\[
+\mathcal{D} := \bigl\{z = x + iy \in \HH : 0 \le x \le \tfrac{1}{2},\; |z| \ge 1\bigr\}.
+\]
+The unit circular arc $\{e^{i\theta} : \theta \in [\pi/3, \pi/2]\} \subset \partial\mathcal{D}$ parametrizes the one-parameter family of unit-density \emph{rhombic lattices} interpolating between $\Atwo$ ($\theta = \pi/3$) and $\Ztwo$ ($\theta = \pi/2$).
+
+Our first result disproves Conjecture~\ref{conj:betermin} at the level of \emph{local} stability by an elementary three-line argument requiring no numerical approximation.
+
+\begin{theorem}[Local instability of $\Atwo$ and exact threshold $s_{\mathrm{loc}}$]
+\label{thm:local}
+For every $s > 2$ and every $z = x + iy \in \HH$, the hyperbolic Laplacian $\DeltaH := y^2(\partial_x^2 + \partial_y^2)$ acts on $\Fcal_s(L_z)$ by
+\begin{equation}\label{eq:DeltaH_Fs}
+\DeltaH \Fcal_s(L_z) = \frac{s^2}{4}\sump_{p \in L_z} \frac{1 - (s - 2)\log|p|}{|p|^s}.
+\end{equation}
+At $z_0 = e^{i\pi/3}$, $\nabla \Fcal_s(z_0) = 0$ and the Euclidean Hessian is isotropic:
+\begin{equation}\label{eq:Hess_A2}
+\Hess \Fcal_s(z_0) = \frac{2}{3}\,\DeltaH \Fcal_s(\Atwo)\,I_2.
+\end{equation}
+Consequently:
+\begin{enumerate}
+\item[(i)] \emph{(Computer-free disproof.)} For every
+\begin{equation}\label{eq:s0}
+s > s_0 := 2 + \frac{4}{\ln(4/3)} \approx 15.9042379871,
+\end{equation}
+every term in the series~\eqref{eq:DeltaH_Fs} at $L_{z_0} = \Atwo$ is strictly negative. Hence $\Hess\Fcal_s(z_0)$ is strictly negative definite and $\Atwo$ is a \emph{strict local maximizer} of $\Fcal_s$ on $\Lcal(1)$.
+\item[(ii)] \emph{(Certified sharp local threshold.)} The function $H(s) := \frac{4}{s^2}\DeltaH\Fcal_s(\Atwo)$ has a unique zero $s_{\mathrm{loc}}$ in $[15.8, s_0]$, rigorously enclosed by
+\begin{equation}\label{eq:s_loc_bracket}
+s_{\mathrm{loc}} \in (15.88472999430674,\; 15.88472999430679),
+\end{equation}
+and $\Atwo$ is a strict local maximizer of $\Fcal_s$ for every $s > s_{\mathrm{loc}}$.
+\end{enumerate}
+\end{theorem}
+
+Our second result provides an explicit, fully analytical global counterexample using the square lattice $\Ztwo$.
+
+\begin{theorem}[Analytical global disproof via $\Ztwo$]
+\label{thm:global_Z2}
+For all $s > 2$, $\Fcal_s(\Ztwo) < -4$ and $s \mapsto \Fcal_s(\Atwo)$ is strictly increasing with $\lim_{s\to\infty}\Fcal_s(\Atwo) = 0$, whereas $\lim_{s\to\infty}\Fcal_s(\Ztwo) = -4$. Moreover:
+\begin{enumerate}
+\item[(i)] By a single-shell Voronoi--Stieltjes bound at $s = 17$, one has $-\Fcal_{17}(\Atwo) < 3.9334 < 4$, and therefore
+\begin{equation}\label{eq:s17_global}
+\Fcal_s(\Ztwo) < -4 < \Fcal_{17}(\Atwo) \le \Fcal_s(\Atwo) < 0 \qquad \text{for all } s \ge 17.
+\end{equation}
+\item[(ii)] Including the first three shells of $\Atwo$ and the next-nearest-neighbor shell $|p|=\sqrt{2}$ of $\Ztwo$ extends the analytical disproof to all $s \ge 16$: $\Fcal_s(\Ztwo) < \Fcal_s(\Atwo)$ for every $s \ge 16$.
+\item[(iii)] The crossing point $s_{\Ztwo}$ where $\Fcal_s(\Ztwo) = \Fcal_s(\Atwo)$ satisfies the certified enclosure
+\begin{equation}\label{eq:sZ2_bracket}
+s_{\Ztwo} \in (15.86947892641648,\; 15.86947892641661),
+\end{equation}
+and $\Fcal_s(\Ztwo) < \Fcal_s(\Atwo)$ for all $s > s_{\Ztwo}$.
+\end{enumerate}
+\end{theorem}
+
+Remarkably, $\Ztwo$ is \emph{not} the true global minimizer for large $s$ either: it is always unstable to an infinitesimal rhombic shear.
+
+\begin{theorem}[Saddle instability of $\Ztwo$ and asymptotic rhombic minimizers]
+\label{thm:rhombic}
+At $z = i$ ($L_i = \Ztwo$), $\nabla\Fcal_s(i) = 0$, $\partial_{xy}\Fcal_s(i) = 0$, and setting $u := m^2 + n^2$, for every $s > 2$,
+\begin{align}
+\partial_{xx}\Fcal_s(i) &= \frac{s^2}{4}\sump_{(m,n)\in\Z^2} \frac{4m^2 n^2\bigl(1 - (\tfrac{s}{2}+1)\log u\bigr) + u^2 \log u}{u^{s/2+2}}, \label{eq:Fxx_Z2}\\
+\partial_{yy}\Fcal_s(i) &= \frac{s^2}{4}\sump_{(m,n)\in\Z^2} \frac{(m^2-n^2)^2\bigl(1 - (\tfrac{s}{2}+1)\log u\bigr) + u^2 \log u}{u^{s/2+2}}. \label{eq:Fyy_Z2}
+\end{align}
+In particular:
+\begin{enumerate}
+\item[(i)] For every $s \ge 8$, one has $\partial_{xx}\Fcal_s(i) < 0 < \partial_{yy}\Fcal_s(i)$ (proved analytically via the single shell $m^2+n^2 = 2$), so $\Ztwo$ is a strict saddle point of $\Fcal_s$: stable under rectangular elongation ($y$-axis) and unstable under rhombic shear ($x$-axis / unit arc $|z|=1$).
+\item[(ii)] Along the rhombic arc $z = e^{i(\pi/2-\delta)}$, the energy admits the small-shear expansion
+\begin{equation}\label{eq:quartic_rhombic}
+\Fcal_s\bigl(e^{i(\pi/2-\delta)}\bigr) - \Fcal_s(i)
+= -\frac{s^2(s\ln 2 - 2)}{4\cdot 2^{s/2}}\bigl(1 + o(1)\bigr)\,\delta^2 + \frac{s^2}{8}\,\delta^4 + O\!\left(s^2\delta^6 + s^4 2^{-s/2}\delta^4\right)
+\end{equation}
+as $s \to \infty$ and $\delta \to 0$. Consequently, the rhombic minimizer along $|z|=1$ remains strictly rhombic ($\theta^*(s) < \pi/2$) for all large $s$, with exponentially vanishing shear angle
+\begin{equation}\label{eq:delta_asym}
+\delta_s := \frac{\pi}{2} - \theta^*(s) \;\sim\; \sqrt{(s\ln 2 - 2)\,2^{-s/2}} \qquad (s \to \infty).
+\end{equation}
+\item[(iii)] Global optimality of $\Atwo$ breaks down prior to both $s_{\Ztwo}$ and $s_{\mathrm{loc}}$ via a \emph{first-order transition} to a rhombic lattice at $s_{\mathrm{global}} \approx 14.888016$, where the optimal angle jumps discontinuously from $60^\circ$ to $\theta_c \approx 69.178^\circ$ while $\Atwo$ is still a strict local minimizer.
+\end{enumerate}
+\end{theorem}
+
+Turning to the Lennard--Jones quotient criterion $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ of~\cite{Betermin2023JPA}, Theorems~\ref{thm:local}--\ref{thm:rhombic} imply a comprehensive breakdown across the $(\alpha,\beta)$ plane.
+
+\begin{theorem}[Universal failure of $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ for every fixed $\beta > 2$]
+\label{thm:Q_fail}
+\begin{enumerate}
+\item[(i)] For every real pair $(\alpha,\beta)$ with $s_{\Ztwo} \le \beta < \alpha$ (in particular every pair $16 \le \beta < \alpha$), one has
+\[
+\Qcal_{\alpha,\beta}(\Ztwo) < \frac{\alpha}{\beta},
+\]
+and equivalently $E_{f_{\alpha,\beta}}[\Ztwo] < E_{f_{\alpha,\beta}}[\Atwo]$ at unit volume $V = 1$, so $V_{\alpha,\beta} < 1$.
+\item[(ii)] For \emph{every} fixed $\beta > 2$,
+\begin{equation}\label{eq:Q_fixed_beta_limit}
+\lim_{\alpha \to \infty} \Qcal_{\alpha,\beta}(\Ztwo) = \frac{4}{\zeta_{\Ztwo}(\beta) - \zeta_{\Atwo}(\beta)} < \infty,
+\end{equation}
+whereas $\alpha/\beta \to \infty$. Therefore, for every fixed $\beta > 2$, there exists $\alpha_{\Ztwo}(\beta) < \infty$ such that $\Qcal_{\alpha,\beta}(\Ztwo) < \alpha/\beta$ (and hence $V_{\alpha,\beta} < 1$) for all $\alpha > \alpha_{\Ztwo}(\beta)$. In particular, for the classical van der Waals exponent $\beta = 6$, the criterion $\Qcal_{\alpha,6}(L) > \alpha/6$ already fails at $\alpha = 32$ via a rhombic lattice ($\theta \approx 66.2^\circ$) and at $\alpha = 44$ via $\Ztwo$.
+\end{enumerate}
+\end{theorem}
+
+Finally, we identify the exact geometric reason why the fixed-volume bound $V_{\alpha,\beta} \ge 1$ fails for steep potentials.
+
+\begin{theorem}[Hard-disk upper bound on $V_{\alpha,\beta}$ for steep Mie potentials]
+\label{thm:hard_disk}
+Fix any ratio $\gamma > 1$ and set $\alpha = \gamma\beta$. For every fixed covolume $V \in (\frac{\sqrt{3}}{2}, 1]$, let $L_{\arcsin V} := L_{e^{i\arcsin V}} \in \Lcal(1)$ be the unit-density rhombic lattice of angle $\theta = \arcsin V \in (\frac{\pi}{3}, \frac{\pi}{2}]$. Then as $\beta \to \infty$,
+\begin{equation}\label{eq:rhom_vs_A2_steep}
+\lim_{\beta \to \infty} E_{f_{\gamma\beta,\beta}}\bigl[\sqrt{V}\,\Atwo\bigr] = 0,
+\qquad
+\limsup_{\beta \to \infty} E_{f_{\gamma\beta,\beta}}\bigl[\sqrt{V}\,L_{\arcsin V}\bigr] \le -4(\gamma - 1) < 0.
+\end{equation}
+Consequently, for every fixed $\gamma > 1$,
+\begin{equation}\label{eq:Vab_hard_disk}
+\limsup_{\beta \to \infty} V_{\gamma\beta,\beta} \le \frac{\sqrt{3}}{2} \approx 0.8660254 < 1.
+\end{equation}
+\end{theorem}
+
+The physical interpretation of Theorem~\ref{thm:hard_disk} is completely transparent: as $\beta \to \infty$ with $\alpha = \gamma\beta$, the normalized Lennard--Jones potential $f_{\gamma\beta,\beta}(r) = r^{-\gamma\beta} - \gamma r^{-\beta}$ becomes an arbitrarily narrow attractive well centered at $r = 1$ with depth $-(\gamma-1)$ (resembling short-range square-crystallizing wells~\cite{BeterminDeLucaPetrache2021} when four neighbors fall at the well minimum). At any covolume $V \in (\sqrt{3}/2, 1]$, all vectors of $\sqrt{V}\Atwo$ have length $\ge \sqrt{2V/\sqrt{3}} > 1$ and fall outside the well, whereas the rhombic lattice $\sqrt{V}L_{\arcsin V}$ places four nearest neighbors \emph{precisely} at the well bottom $r = 1$ (since $V/\sin\theta = 1$). Meanwhile, the free-density equilibrium covolume of $\Atwo$,
+\[
+V_{\Atwo}(\gamma\beta,\beta) = \left(\frac{\zeta_{\Atwo}(\gamma\beta)}{\zeta_{\Atwo}(\beta)}\right)^{\!\frac{2}{(\gamma-1)\beta}} \;\xrightarrow{\;\beta\to\infty\;}\; \frac{\sqrt{3}}{2}^-,
+\]
+approaches the exact close-packing covolume of unit disks from \emph{below}. Thus B\'etermin's $V = 1$ fixed-density surrogate bound fails precisely because $1 > \sqrt{3}/2$, not because free-density triangular optimality fails.
+
+% ============================================================================
+\section{Local Instability via the Hyperbolic Laplacian: Proof of Theorem~\ref{thm:local}}
+\label{sec:local}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+For any $(m,n) \in \Z^2 \setminus \{(0,0)\}$ and $z = x + iy \in \HH$, the squared Euclidean norm of $p_{m,n}(z) = y^{-1/2}(m + nz) \in L_z$ is
+\[
+u(x,y) := |p_{m,n}(z)|^2 = \frac{(m + nx)^2}{y} + n^2 y.
+\]
+Direct differentiation gives
+\[
+u_x = \frac{2n(m+nx)}{y}, \quad u_y = n^2 - \frac{(m+nx)^2}{y^2}, \quad
+u_{xx} = \frac{2n^2}{y}, \quad u_{yy} = \frac{2(m+nx)^2}{y^3}.
+\]
+Hence the hyperbolic Laplacian and squared hyperbolic gradient of $u$ satisfy the exact identities
+\begin{align}
+\DeltaH u &= y^2(u_{xx} + u_{yy}) = 2n^2 y + \frac{2(m+nx)^2}{y} = 2u, \label{eq:DeltaH_u}\\
+|\nabla_{\HH} u|^2 &= y^2(u_x^2 + u_y^2) = 4n^2(m+nx)^2 + \left(n^2 y - \frac{(m+nx)^2}{y}\right)^2 = u^2. \label{eq:gradH_u}
+\end{align}
+Therefore, for any $C^2$ function $\psi:(0,\infty)\to\R$, the chain rule yields
+\begin{equation}\label{eq:DeltaH_psi}
+\DeltaH[\psi(u)] = \psi''(u)\,|\nabla_{\HH} u|^2 + \psi'(u)\,\DeltaH u = u^2\psi''(u) + 2u\psi'(u) = \frac{d}{du}\bigl(u^2\psi'(u)\bigr).
+\end{equation}
+Applying~\eqref{eq:DeltaH_psi} to $\psi(u) = u^{-s/2}$ recovers the classical eigenvalue equation of the real-analytic Eisenstein series~\cite{Terras1985}:
+\[
+\DeltaH \zeta_{L_z}(s) = \frac{s(s-2)}{4}\,\zeta_{L_z}(s), \qquad s > 2,
+\]
+where term-by-term differentiation is justified by uniform absolute convergence on compact subsets of $\HH$ for $s > 2$. Since $\Fcal_s(L_z) = (s\partial_s - 1)\zeta_{L_z}(s)$ and $\DeltaH$ commutes with $\partial_s$, we obtain
+\[
+\DeltaH \Fcal_s(L_z) = (s\partial_s - 1)\!\left(\frac{s(s-2)}{4}\zeta_{L_z}(s)\right)
+= \frac{s^2}{4}\Bigl(\zeta_{L_z}(s) + (s-2)\partial_s\zeta_{L_z}(s)\Bigr)
+= \frac{s^2}{4}\sump_{p \in L_z} \frac{1 - (s-2)\log|p|}{|p|^s},
+\]
+which proves~\eqref{eq:DeltaH_Fs}.
+
+Next, consider the elliptic M\"obius transformation $T(z) = -\frac{1}{z+1} \in \PSL(2,\Z)$, which fixes $z_0 = e^{i\pi/3}$ and satisfies $T'(z_0) = (z_0+1)^{-2} = e^{2\pi i/3}$. Because $L_{T(z)}$ is a rotation of $L_z$, we have $\Fcal_s(L_{T(z)}) = \Fcal_s(L_z)$ identically on $\HH$. Passing to first and second derivatives at $z_0$, the differential $dT_{z_0}$ acts on $T_{z_0}\HH \cong \R^2$ as a rotation by $2\pi/3$. The only $\Z_3$-invariant vector in $\R^2$ is $0$, so $\nabla\Fcal_s(z_0) = 0$; the only $\Z_3$-invariant symmetric $2\times 2$ matrices are scalar multiples of $I_2$, so $\Hess\Fcal_s(z_0) = \lambda I_2$. Taking the trace gives $2\lambda = \partial_{xx}\Fcal_s(z_0) + \partial_{yy}\Fcal_s(z_0) = y_0^{-2}\DeltaH\Fcal_s(z_0) = \frac{4}{3}\DeltaH\Fcal_s(\Atwo)$, yielding~\eqref{eq:Hess_A2}.
+
+\smallskip
+\noindent\emph{Proof of (i).} Every $p \in \Atwo \setminus \{0\}$ has norm $|p| = \ell\sqrt{m^2+mn+n^2} \ge \ell = (4/3)^{1/4} > 1$, so $\log|p| \ge \frac{1}{4}\ln(4/3) > 0$. If $s > s_0 = 2 + 4/\ln(4/3)$, then for every $p \in \Atwo\setminus\{0\}$,
+\[
+1 - (s - 2)\log|p| \le 1 - (s - 2)\cdot\frac{1}{4}\ln\frac{4}{3} < 0.
+\]
+Hence every term of~\eqref{eq:DeltaH_Fs} at $\Atwo$ is strictly negative, so $\DeltaH\Fcal_s(\Atwo) < 0$ and $\Hess\Fcal_s(z_0)$ is strictly negative definite.
+
+\smallskip
+\noindent\emph{Proof of (ii).} Write $r_{\Atwo}(k) := \#\{(m,n)\in\Z^2 : m^2+mn+n^2 = k\}$ and set
+\[
+\widetilde{H}(s) := \ell^s H(s) = 6\bigl(1 - (s-2)\log\ell\bigr) + \sum_{k \ge 3} r_{\Atwo}(k)\,\frac{1 - (s-2)\log(\ell\sqrt{k})}{k^{s/2}}.
+\]
+Clearly $H(s)$ and $\widetilde{H}(s)$ have identical sign. Differentiating $\widetilde{H}$ on $[15.8, s_0]$ gives
+\[
+\widetilde{H}'(s) = -6\log\ell + \sum_{k \ge 3} r_{\Atwo}(k)\,k^{-s/2}\!\left[-\log(\ell\sqrt{k}) + \tfrac{1}{2}\log k \cdot \bigl((s-2)\log(\ell\sqrt{k}) - 1\bigr)\right].
+\]
+Here $-6\log\ell = -\frac{3}{2}\ln(4/3) < -0.43152$, whereas for $s \ge 15.8$ and $k \ge 3$, every bracketed term is bounded above by $\frac{1}{2}(s_0-2)(\log(\ell\sqrt{k}))^2 \le 7(\log(2\sqrt{k}))^2$, and $k^{-s/2} \le k^{-7.9}$. Using $r_{\Atwo}(3) = r_{\Atwo}(4) = 6$ and Lemma~\ref{lem:voronoi} below for $k \ge 7$, the entire sum over $k \ge 3$ is strictly smaller than $0.004$. Thus $\widetilde{H}'(s) < -0.42 < 0$ everywhere on $[15.8, s_0]$, proving uniqueness of the root $s_{\mathrm{loc}} \in [15.8, s_0]$. Evaluating rigorous 50-digit enclosures of $H(s)$ with cutoff $k_{\mathrm{cut}} = 300$ and the Voronoi--Stieltjes tail bound (see \texttt{code/verify\_all\_theorems.py}) certifies
+\[
+H(15.88472999430674) \in [3.539\times 10^{-15},\, 3.913\times 10^{-15}] > 0,
+\quad
+H(15.88472999430679) \in [-3.279\times 10^{-15},\, -2.905\times 10^{-15}] < 0,
+\]
+establishing~\eqref{eq:s_loc_bracket}. By monotonicity on $[15.8, s_0]$ and Part~(i) on $(s_0,\infty)$, we have $H(s) < 0$ for all $s > s_{\mathrm{loc}}$.
+\end{proof}
+
+% ============================================================================
+\section{Global Analytical Disproof via $\Ztwo$: Proof of Theorem~\ref{thm:global_Z2}}
+\label{sec:global}
+
+We first record a general, completely elementary tail bound obtained by Voronoi-cell packing and Abel summation.
+
+\begin{lemma}[Voronoi--Stieltjes tail bound]
+\label{lem:voronoi}
+Let $L \in \Lcal(1)$ be any unit-density planar lattice whose Voronoi cell has circumradius $R_V$ (in particular $R_V = \ell/\sqrt{3} = (4/27)^{1/4}$ for $\Atwo$ and $R_V = 1/\sqrt{2}$ for $\Ztwo$). Let $g_s(r) := (s\log r + 1)r^{-s}$. Then for every $s > 2$ and every $r_* > 1$,
+\begin{equation}\label{eq:voronoi_tail}
+\sum_{\substack{p \in L \\ |p| \ge r_*}} g_s(|p|)
+\le \pi\!\left(1 + \frac{R_V}{r_*}\right)^2 \frac{s^2}{(s-2)\,r_*^{s-2}}\!\left(\log r_* + \frac{1}{s-2}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $N_L(r) := \#\{p \in L : |p| \le r\}$ (including the origin). The closed Voronoi cells centered at points $p \in L$ with $|p| \le r$ have pairwise disjoint interiors, unit area each, and are contained inside the disk of radius $r + R_V$ around the origin. Comparing areas yields $N_L(r) \le \pi(r + R_V)^2$ for all $r \ge 0$. For $r > 1$, we have $g_s'(r) = -s^2 (\log r)\,r^{-(s+1)} < 0$ and $\lim_{r\to\infty} N_L(r)g_s(r) = 0$. Writing the sum as a Stieltjes integral and integrating by parts gives
+\begin{align*}
+\sum_{|p| \ge r_*} g_s(|p|)
+&= \int_{[r_*,\infty)} g_s(r)\,dN_L(r)
+ = -N_L(r_*^-)\,g_s(r_*) + \int_{r_*}^\infty N_L(r)\bigl(-g_s'(r)\bigr)\,dr \\
+&\le \pi\int_{r_*}^\infty (r + R_V)^2 \frac{s^2 \log r}{r^{s+1}}\,dr
+ \le \pi\!\left(1 + \frac{R_V}{r_*}\right)^2 s^2 \int_{r_*}^\infty \frac{\log r}{r^{s-1}}\,dr.
+\end{align*}
+Evaluating $\int_{r_*}^\infty (\log r)\,r^{1-s}\,dr = \bigl((s-2)\log r_* + 1\bigr)/((s-2)^2 r_*^{s-2})$ yields~\eqref{eq:voronoi_tail}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global_Z2}]
+For $L = \Ztwo$, there are exactly four nonzero vectors $(\pm 1,0), (0,\pm 1)$ of length $|p|=1$, each contributing $-g_s(1) = -1$, while every remaining nonzero vector satisfies $|p| \ge \sqrt{2} > 1$ and hence $g_s(|p|) > 0$. Therefore, for all $s > 2$,
+\[
+\Fcal_s(\Ztwo) = -4 - \sum_{\substack{p \in \Ztwo \\ |p| \ge \sqrt{2}}} g_s(|p|) < -4.
+\]
+Moreover, applying Lemma~\ref{lem:voronoi} to $\Ztwo$ with $r_* = \sqrt{2}$ shows $\sum_{|p|\ge\sqrt{2}} g_s(|p|) \to 0$ as $s \to \infty$, so $\lim_{s\to\infty}\Fcal_s(\Ztwo) = -4$.
+
+For $L = \Atwo$, every nonzero vector satisfies $|p| \ge \ell > 1$. Since
+\[
+\frac{\partial}{\partial s}\,g_s(r) = -\frac{s(\log r)^2}{r^s} < 0 \qquad \forall r > 1,\; s > 0,
+\]
+termwise differentiation yields $\partial_s \Fcal_s(\Atwo) = \sump_{p\in\Atwo} s(\log|p|)^2 |p|^{-s} > 0$, so $s \mapsto \Fcal_s(\Atwo)$ is strictly increasing on $(2,\infty)$. By Lemma~\ref{lem:voronoi} with $r_* = \ell$, $\lim_{s\to\infty}\Fcal_s(\Atwo) = 0$.
+
+\smallskip
+\noindent\emph{Proof of (i).} At $s = 17$, separate the first shell ($k = 1$, $6$ vectors of length $\ell = (4/3)^{1/4}$) and apply Lemma~\ref{lem:voronoi} with $r_* = \sqrt{3}\ell$, for which $R_V / r_* = (\ell/\sqrt{3})/(\sqrt{3}\ell) = 1/3$:
+\begin{align*}
+6\,g_{17}(\ell) &= 6\,\frac{\frac{17}{4}\ln(4/3) + 1}{(4/3)^{17/4}} = 3.9267428962\ldots,\\
+\sum_{|p| \ge \sqrt{3}\ell} g_{17}(|p|) &\le \frac{16\pi}{9}\cdot\frac{289}{15}\,(\sqrt{3}\ell)^{-15}\!\left(\log(\sqrt{3}\ell) + \frac{1}{15}\right) = 0.0066439347\ldots
+\end{align*}
+Summing both bounds gives $-\Fcal_{17}(\Atwo) \le 3.9333868310 < 4$. Because $s \mapsto \Fcal_s(\Atwo)$ is strictly increasing and $\Fcal_s(\Ztwo) < -4$, it follows immediately that for all $s \ge 17$,
+\[
+\Fcal_s(\Ztwo) < -4 < -3.9333868310 \le \Fcal_{17}(\Atwo) \le \Fcal_s(\Atwo) < 0.
+\]
+
+\smallskip
+\noindent\emph{Proof of (ii) and (iii).} At $s = 16$, keep the first three shells of $\Atwo$ ($k \in \{1,3,4\}$, each of multiplicity $6$) and apply Lemma~\ref{lem:voronoi} at $r_* = \sqrt{7}\ell$ ($R_V/r_* = 1/\sqrt{21}$), obtaining
+\[
+-\Fcal_{16}(\Atwo) \le 4.0865722047 + 0.0000422204 = 4.0866144251.
+\]
+On the other hand, keeping only the first two shells of $\Ztwo$ ($|p| = 1$ and $|p| = \sqrt{2}$, four vectors each) gives
+\[
+-\Fcal_{16}(\Ztwo) > 4 + 4\,g_{16}(\sqrt{2}) = 4 + 4\,\frac{8\ln 2 + 1}{2^8} = 4.1022683976 > 4.0866144251 \ge -\Fcal_{16}(\Atwo).
+\]
+Furthermore, on $[16, 17]$, the derivative of $\Delta(s) := \Fcal_s(\Ztwo) - \Fcal_s(\Atwo)$ satisfies
+\[
+\Delta'(s) = \sum_{\substack{p\in\Ztwo\\|p|\ge\sqrt{2}}} \frac{s(\log|p|)^2}{|p|^s} - \sump_{p\in\Atwo} \frac{s(\log|p|)^2}{|p|^s} < 0,
+\]
+because the single first-shell contribution of $\Atwo$, $6s(\log\ell)^2\ell^{-s} \ge 0.088$, strictly dominates the entire positive $\Ztwo$ series (whose leading $|p|=\sqrt{2}$ term is $s(\ln 2)^2 2^{-s/2} \le 0.031$, with tail $< 10^{-3}$). Thus $\Delta(s) \le \Delta(16) < 0$ on $[16,17]$, which combined with~(i) proves $\Fcal_s(\Ztwo) < \Fcal_s(\Atwo)$ for all $s \ge 16$. The same negativity of $\Delta'(s)$ holds on $[15.8, 16]$, and 50-digit Voronoi-certified evaluations of $-\Fcal_s(\Atwo)$ ($k_{\mathrm{cut}} = 300$) and $-\Fcal_s(\Ztwo)$ ($u_{\mathrm{cut}} = 350$) certify~\eqref{eq:sZ2_bracket}.
+\end{proof}
+
+% ============================================================================
+\section{Saddle Instability of $\Ztwo$, Rhombic Asymptotics, and the First-Order Transition: Proof of Theorem~\ref{thm:rhombic}}
+\label{sec:rhombic}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rhombic}]
+The symmetries $z \mapsto -1/z$ and $z \mapsto -\bar{z}$ of $\Fcal_s(L_z)$ fix $z = i$ and act on tangent vectors $(\delta x, \delta y)$ by $(-\delta x, -\delta y)$ and $(-\delta x, \delta y)$, respectively. Consequently $\nabla\Fcal_s(i) = 0$ and $\partial_{xy}\Fcal_s(i) = 0$.
+
+Write $\Fcal_s(L_z) = \sump_{(m,n)\in\Z^2} \psi(u_{m,n}(x,y))$ with $\psi(u) = -(\frac{s}{2}\log u + 1)u^{-s/2}$. Direct differentiation gives
+\[
+\psi'(u) = \frac{s^2}{4}(\log u)\,u^{-s/2-1},
+\qquad
+\psi''(u) = \frac{s^2}{4}\Bigl(1 - \bigl(\tfrac{s}{2}+1\bigr)\log u\Bigr) u^{-s/2-2}.
+\]
+At $(x,y) = (0,1)$, we have $u = m^2+n^2$, $u_x = 2mn$, $u_{xx} = 2n^2$, $u_y = n^2-m^2$, and $u_{yy} = 2m^2$. Summing $\partial_{xx}[\psi(u)] = \psi''(u)u_x^2 + \psi'(u)u_{xx}$ over $(m,n)\in\Z^2\setminus\{(0,0)\}$ and symmetrizing $(m,n) \leftrightarrow (n,m)$ (which replaces $2n^2$ and $2m^2$ by $m^2+n^2 = u$) immediately produces~\eqref{eq:Fxx_Z2} and~\eqref{eq:Fyy_Z2}. Note that summing~\eqref{eq:Fxx_Z2} and~\eqref{eq:Fyy_Z2} recovers~\eqref{eq:DeltaH_Fs} at $L_i = \Ztwo$, providing an independent algebraic check.
+
+\smallskip
+\noindent\emph{Proof of (i).} In~\eqref{eq:Fxx_Z2}, the four shortest vectors $u = 1$ contribute identically $0$ because $mn = 0$ and $\log 1 = 0$. The four next-nearest neighbors $(\pm 1, \pm 1)$ ($u = 2$, $4m^2n^2 = u^2 = 4$) contribute
+\[
+\frac{s^2}{4}\cdot 4\,\frac{1 - \frac{s}{2}\ln 2}{2^{s/2}} = -\frac{s^2(s\ln 2 - 2)}{2\cdot 2^{s/2}} < 0 \qquad (\forall s > 2/\ln 2 \approx 2.8854).
+\]
+For every vector with $u = m^2+n^2 \ge 4$, dropping the negative term $-4m^2n^2(\frac{s}{2}+1)\log u$ and using $4m^2n^2 \le u^2$ bounds each summand in $\frac{4}{s^2}\partial_{xx}\Fcal_s(i)$ above by $(1 + \log u)u^{-s/2} = (1 + 2\log|p|)|p|^{-s}$. By the same Voronoi--Stieltjes argument as Lemma~\ref{lem:voronoi} on $\Ztwo$ ($R_V = 1/\sqrt{2}$, $r_* = 2$), for all $s \ge 8$,
+\[
+\sum_{\substack{p\in\Ztwo\\|p|\ge 2}} \frac{1 + 2\log|p|}{|p|^s}
+\le \pi\!\left(1 + \frac{1}{2\sqrt{2}}\right)^2 \frac{s}{(s-2)\,2^{s-2}}\!\left(1 + 2\ln 2 + \frac{2}{s-2}\right).
+\]
+Since the right-hand side decays as $O(2^{-s})$ while the negative $u=2$ shell decays as $\Theta(s\,2^{-s/2})$, the ratio of the positive tail bound to the magnitude of the $u=2$ shell is strictly decreasing in $s$ for $s \ge 8$. At $s = 8$, the $u=2$ shell equals $-2(8\ln 2 - 2)/16 = -0.443147\ldots$, while the positive tail bound is $+0.326114\ldots$, giving $\frac{4}{s^2}\partial_{xx}\Fcal_8(i) < -0.1170 < 0$; hence $\partial_{xx}\Fcal_s(i) < 0$ for all $s \ge 8$. Meanwhile, in~\eqref{eq:Fyy_Z2}, the four shortest vectors $u = 1$ contribute $+s^2$, whereas the $u \ge 2$ shells are $O(s^3 2^{-s/2})$ and easily dominated by $+s^2$ for all $s \ge 8$ (in fact $\partial_{yy}\Fcal_s(i) > 0$ for all $s > 2$). Thus $\Ztwo$ is a strict saddle point for all $s \ge 8$.
+
+\smallskip
+\noindent\emph{Proof of (ii).} Parametrize the rhombic arc near $\Ztwo$ by $z = e^{i(\pi/2-\delta)} = \sin\delta + i\cos\delta$ ($\delta \in (0,\pi/6]$). Define $\Phi_s(t) := -g_s(e^t) = -(st + 1)e^{-st}$, which satisfies $\Phi_s(0) = -1$, $\Phi_s'(0) = 0$, $\Phi_s''(0) = s^2$, and $\Phi_s''(t) = s^2(1 - st)e^{-st}$.
+\begin{itemize}
+\item The four shortest vectors $(\pm 1,0)$ and $(0,\pm 1)$ have squared norm $u_1(\delta) = (\cos\delta)^{-1}$, so $t_1(\delta) = \frac{1}{2}\ln u_1(\delta) = \frac{1}{4}\delta^2 + O(\delta^4)$. Since $\Phi_s'(0) = 0$, their combined energy change is purely \emph{quartic}:
+\[
+4\bigl(\Phi_s(t_1(\delta)) - \Phi_s(0)\bigr) = 4\cdot\frac{s^2}{2}\left(\frac{\delta^2}{4}\right)^2 + O(s^2\delta^6) = \frac{s^2}{8}\,\delta^4 + O(s^2\delta^6).
+\]
+\item The four next-nearest neighbors split into $\pm(1,-1)$ and $\pm(1,1)$, with squared norms
+\[
+u_\pm(\delta) = \frac{2 \pm 2\sin\delta}{\cos\delta} = 2\tan\!\left(\frac{\pi}{4} \pm \frac{\delta}{2}\right) = 2\exp\!\bigl(\pm\delta + O(\delta^3)\bigr),
+\]
+so $t_\pm(\delta) = \frac{1}{2}\ln 2 \pm \frac{\delta}{2} + O(\delta^3)$. Symmetrizing the two pairs cancels the $O(\delta)$ term and yields the quadratic energy drop
+\begin{align*}
+2\bigl(\Phi_s(t_+(\delta)) + \Phi_s(t_-(\delta)) - 2\Phi_s(\tfrac{1}{2}\ln 2)\bigr)
+&= 2\cdot \Phi_s''(\tfrac{1}{2}\ln 2)\left(\frac{\delta}{2}\right)^2 + O\!\left(s^4 2^{-s/2}\delta^4\right) \\
+&= -\frac{s^2(s\ln 2 - 2)}{4\cdot 2^{s/2}}\,\delta^2 + O\!\left(s^4 2^{-s/2}\delta^4\right).
+\end{align*}
+\item All higher shells ($u \ge 4$ at $\delta = 0$) contribute $O(s^3 2^{-s}\delta^2)$, which is exponentially negligible relative to $s^3 2^{-s/2}\delta^2$ as $s \to \infty$.
+\end{itemize}
+Collecting these terms gives~\eqref{eq:quartic_rhombic}. Minimizing $-\frac{s^2(s\ln 2-2)}{4\cdot 2^{s/2}}\delta^2 + \frac{s^2}{8}\delta^4$ with respect to $\delta > 0$ yields $\frac{s^2}{2}\delta^3 \sim \frac{s^2(s\ln 2-2)}{2\cdot 2^{s/2}}\delta$, which establishes~\eqref{eq:delta_asym}.
+
+\smallskip
+\noindent\emph{Part (iii) (Numerical characterization of the global transition).} High-precision optimization over the full fundamental domain $\mathcal{D}$ (see Section~\ref{sec:numerics} and Table~\ref{tab:rhombic}) confirms that the global minimizer always lies on the rhombic arc $|z|=1$, and that a secondary rhombic minimum near $\theta \approx 69^\circ$ overtakes $\Atwo$ at $s_{\mathrm{global}} = 14.888016\ldots$ ($\theta_c = 69.178256^\circ$), well before $\Atwo$ loses local stability at $s_{\mathrm{loc}} \approx 15.884730$.
+\end{proof}
+
+% ============================================================================
+\section{Breakdown of $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ and Hard-Disk Limit of $V_{\alpha,\beta}$}
+\label{sec:LJ}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Q_fail}]
+\emph{Part (i).} By~\eqref{eq:deriv_equiv} and Theorem~\ref{thm:global_Z2}(ii)--(iii), for every $s > s_{\Ztwo}$ (in particular every $s \ge 16$) we have
+\[
+\frac{d}{ds}\!\left(\frac{\zeta_{\Ztwo}(s) - \zeta_{\Atwo}(s)}{s}\right) = \frac{\Fcal_s(\Ztwo) - \Fcal_s(\Atwo)}{s^2} < 0.
+\]
+Integrating over $[\beta,\alpha]$ for any $s_{\Ztwo} \le \beta < \alpha$ yields
+\[
+\frac{\zeta_{\Ztwo}(\alpha) - \zeta_{\Atwo}(\alpha)}{\alpha} < \frac{\zeta_{\Ztwo}(\beta) - \zeta_{\Atwo}(\beta)}{\beta}.
+\]
+Because $\zeta_{\Ztwo}(\beta) - \zeta_{\Atwo}(\beta) > 0$ by Rankin--Cassels--Ennola--Diananda~\cite{Rankin1953,Cassels1959,Ennola1964,Diananda1964}, dividing through gives $\Qcal_{\alpha,\beta}(\Ztwo) < \alpha/\beta$. Equivalently, for $f_{\alpha,\beta}(r) = r^{-\alpha} - \frac{\alpha}{\beta}r^{-\beta}$ at $V = 1$,
+\[
+E_{f_{\alpha,\beta}}[\Ztwo] - E_{f_{\alpha,\beta}}[\Atwo] = \bigl(\zeta_{\Ztwo}(\alpha) - \zeta_{\Atwo}(\alpha)\bigr) - \frac{\alpha}{\beta}\bigl(\zeta_{\Ztwo}(\beta) - \zeta_{\Atwo}(\beta)\bigr) < 0,
+\]
+and hence $V_{\alpha,\beta} < 1$ by~\eqref{eq:Vab}.
+
+\smallskip
+\noindent\emph{Part (ii).} Fix any $\beta > 2$. Then $\zeta_{\Ztwo}(\beta) - \zeta_{\Atwo}(\beta) > 0$ is a strictly positive constant independent of $\alpha$. As $\alpha \to \infty$, we have $\zeta_{\Ztwo}(\alpha) = 4 + \sum_{|p|\ge\sqrt{2}} |p|^{-\alpha} \to 4$, whereas $\zeta_{\Atwo}(\alpha) \le C\,\ell^{-\alpha} \to 0$ since $\ell = (4/3)^{1/4} > 1$. This immediately proves~\eqref{eq:Q_fixed_beta_limit}. Because $\alpha/\beta \to +\infty$ while $\Qcal_{\alpha,\beta}(\Ztwo)$ converges to the finite limit $4/(\zeta_{\Ztwo}(\beta)-\zeta_{\Atwo}(\beta))$, there exists $\alpha_{\Ztwo}(\beta) < \infty$ such that $\Qcal_{\alpha,\beta}(\Ztwo) < \alpha/\beta$ for all $\alpha > \alpha_{\Ztwo}(\beta)$. For $\beta = 6$, we find $\zeta_{\Ztwo}(6) - \zeta_{\Atwo}(6) \approx 0.517657$, giving the horizontal asymptote $\lim_{\alpha\to\infty}\Qcal_{\alpha,6}(\Ztwo) \approx 7.7271$, and direct evaluation shows $\Qcal_{44,6}(\Ztwo) \approx 7.2376 < 44/6 \approx 7.3333$, while the rhombic lattice at $\theta = 66.2^\circ$ already violates the bound at $\alpha = 32$ ($\Qcal_{32,6} \approx 5.2405 < 32/6 \approx 5.3333$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hard_disk}]
+Fix $\gamma > 1$ and $V \in (\frac{\sqrt{3}}{2}, 1]$, and set $\alpha = \gamma\beta$. Every nonzero vector $q \in \sqrt{V}\Atwo$ has norm $|q| \ge \sqrt{V}\,\ell = \sqrt{2V/\sqrt{3}} =: r_V > 1$. Since $\zeta_{\Atwo}(s) = O(\ell^{-s})$ as $s \to \infty$, we have
+\[
+\bigl|E_{f_{\gamma\beta,\beta}}[\sqrt{V}\Atwo]\bigr|
+\le V^{-\gamma\beta/2}\zeta_{\Atwo}(\gamma\beta) + \gamma\,V^{-\beta/2}\zeta_{\Atwo}(\beta)
+= O\!\left(r_V^{-\gamma\beta} + \gamma\,r_V^{-\beta}\right) \;\xrightarrow{\;\beta\to\infty\;}\; 0.
+\]
+On the other hand, let $\theta := \arcsin V \in (\frac{\pi}{3}, \frac{\pi}{2}]$ and consider the unit-density rhombic lattice $L_\theta := L_{e^{i\theta}} \in \Lcal(1)$. Its four shortest vectors $(\pm 1, 0)$ and $(0, \pm 1)$ have squared norm $1/\sin\theta = 1/V$, so in the scaled lattice $\sqrt{V}L_\theta \in \Lcal(V)$ these four vectors have Euclidean norm \emph{identically equal to $1$}. Every other nonzero vector $q \in \sqrt{V}L_\theta$ has squared norm
+\[
+|q|^2 \ge \frac{V(2 - 2\cos\theta)}{\sin\theta} = 2V\tan(\theta/2) = 2(1 - \cos\theta) > 2\left(1 - \tfrac{1}{2}\right) = 1,
+\]
+because $\theta > \pi/3$ implies $\cos\theta < 1/2$. Denote this next-shell length by $\rho_V := \sqrt{2(1-\cos\theta)} > 1$. Separating the four vectors of length $1$ (each contributing $f_{\gamma\beta,\beta}(1) = 1 - \gamma$) from the remaining shell $|q| \ge \rho_V > 1$ (whose total contribution is $O(\rho_V^{-\gamma\beta} + \gamma\rho_V^{-\beta}) \to 0$ as $\beta \to \infty$) yields
+\[
+\lim_{\beta \to \infty} E_{f_{\gamma\beta,\beta}}\bigl[\sqrt{V}L_{\arcsin V}\bigr] = -4(\gamma - 1) < 0.
+\]
+This proves~\eqref{eq:rhom_vs_A2_steep}. Therefore, for every $V \in (\frac{\sqrt{3}}{2}, 1]$, there exists $\beta_0(V,\gamma) < \infty$ such that $E_{f_{\gamma\beta,\beta}}[\sqrt{V}L_{\arcsin V}] < E_{f_{\gamma\beta,\beta}}[\sqrt{V}\Atwo]$ for all $\beta > \beta_0(V,\gamma)$, which implies $V_{\gamma\beta,\beta} < V$ for all $\beta > \beta_0(V,\gamma)$. Since $V > \sqrt{3}/2$ was arbitrary,~\eqref{eq:Vab_hard_disk} follows.
+\end{proof}
+
+% ============================================================================
+\section{Numerical Verification, Phase Diagrams, and Tables}
+\label{sec:numerics}
+
+All analytical enclosures, phase transitions, and tables in this work are independently reproducible using the zero-dependency Python~3 verification suite \texttt{code/verify\_all\_theorems.py}, which combines 50-digit \texttt{Decimal} arithmetic with the rigorous Voronoi--Stieltjes tail bounds of Lemma~\ref{lem:voronoi}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig1_energy_curves.pdf}
+\caption{Evolution of $\Fcal_s(\Atwo)$ (solid red), $\Fcal_s(\Ztwo)$ (dashed blue), and the global minimizer $\min_{L\in\Lcal(1)}\Fcal_s(L)$ along the rhombic arc (solid green) for $s \in [13,24]$. Global optimality of $\Atwo$ fails via a first-order transition to a rhombic lattice at $s_{\mathrm{global}} \approx 14.888$, followed closely by the $\Ztwo$ crossing $s_{\Ztwo} \approx 15.869$ and the local instability threshold $s_{\mathrm{loc}} \approx 15.885$.}
+\label{fig:energy_curves}
+\end{figure}
+
+Figure~\ref{fig:energy_curves} displays the breakdown of Conjecture~\ref{conj:betermin} across $s \in [13, 24]$. In the narrow metastable window $s \in (s_{\mathrm{global}}, s_{\mathrm{loc}}) \approx (14.888, 15.885)$, the triangular lattice $\Atwo$ remains a strict local minimizer ($\DeltaH\Fcal_s(\Atwo) > 0$) while already strictly beaten globally by a rhombic lattice---an energy landscape phenomenon reminiscent of first-order crystallization instabilities in one-dimensional Gaussian chains.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_rhombic_angle.pdf}
+\caption{(a) Optimal rhombic angle $\theta^*(s)$ exhibiting a first-order jump from $60^\circ$ ($\Atwo$) to $\theta_c \approx 69.18^\circ$ at $s_{\mathrm{global}} \approx 14.888$, followed by a smooth approach toward $90^\circ$ ($\Ztwo$). (b) Semi-logarithmic validation of the asymptotic law $\delta_s = \frac{\pi}{2} - \theta^*(s) \sim \sqrt{(s\ln 2 - 2)\,2^{-s/2}}$ from Theorem~\ref{thm:rhombic}(ii).}
+\label{fig:rhombic_angle}
+\end{figure}
+
+Table~\ref{tab:rhombic} and Figure~\ref{fig:rhombic_angle} compare the exact rhombic minimizer on $|z|=1$ against the closed-form asymptotic formula~\eqref{eq:delta_asym} over $s \in [15, 40]$. By $s = 40$, the ratio $\delta_s / \delta_{\mathrm{asym}}(s)$ reaches $1.00082$, confirming both the exponent and the exact prefactor of Theorem~\ref{thm:rhombic}.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of $\Fcal_s(\Atwo)$, $\Fcal_s(\Ztwo)$, and the global rhombic minimizer $\Fcal_s(L_{e^{i\theta^*(s)}})$, together with the asymptotic shear angle $\delta_{\mathrm{asym}}(s) = \sqrt{(s\ln 2 - 2)\,2^{-s/2}}$ of Theorem~\ref{thm:rhombic}.}
+\label{tab:rhombic}
+\smallskip
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$s$ & $\Fcal_s(\Atwo)$ & $\Fcal_s(\Ztwo)$ & $\min_L \Fcal_s(L)$ & $\theta^*(s)$ & $\delta_s = \frac{\pi}{2}-\theta^*(s)$ & $\delta_s / \delta_{\mathrm{asym}}(s)$ \\
+\midrule
+15 & $-4.24714$ & $-4.13898$ & $-4.25278$ & $70.2238^\circ$ & $0.34516$ & $1.60257$ \\
+16 & $-4.08658$ & $-4.10330$ & $-4.16898$ & $75.1554^\circ$ & $0.25909$ & $1.37492$ \\
+17 & $-3.92873$ & $-4.07667$ & $-4.11554$ & $78.0307^\circ$ & $0.20890$ & $1.27079$ \\
+18 & $-3.77360$ & $-4.05682$ & $-4.07996$ & $80.1305^\circ$ & $0.17226$ & $1.20419$ \\
+20 & $-3.47222$ & $-4.03105$ & $-4.03926$ & $83.0786^\circ$ & $0.12080$ & $1.12234$ \\
+25 & $-2.78059$ & $-4.00668$ & $-4.00726$ & $86.9440^\circ$ & $0.05334$ & $1.03685$ \\
+30 & $-2.19013$ & $-4.00139$ & $-4.00143$ & $88.6128^\circ$ & $0.02421$ & $1.01092$ \\
+35 & $-1.70269$ & $-4.00028$ & $-4.00029$ & $89.3702^\circ$ & $0.01099$ & $1.00306$ \\
+40 & $-1.30990$ & $-4.00006$ & $-4.00006$ & $89.7160^\circ$ & $0.00496$ & $1.00082$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:phase_diagram} and Table~\ref{tab:LJ} map the breakdown of B\'etermin's quotient criterion $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ (equivalently $V_{\alpha,\beta} \ge 1$) across the $(\beta,\alpha)$ exponent plane. In particular:
+\begin{itemize}
+\item For the classical van der Waals family $(\alpha,6)$ examined in~\cite[\S2.3]{Betermin2023JPA} up to $\alpha = 24$, the criterion holds up to $\alpha \approx 31.56$ and fails for all $\alpha \ge 32$ via a rhombic lattice (and for all $\alpha \ge 44$ via $\Ztwo$).
+\item Along the $2{:}1$ Mie ray $\alpha = 2\beta$, the criterion passes at $(12,6)$ and $(20,10)$, fails at $(22,11)$ via a $67.8^\circ$ rhombic lattice, and fails already via $\Ztwo$ for all $(2\beta,\beta)$ with $\beta \ge 12$. Meanwhile, $V_{2\beta,\beta}$ decreases steadily toward the hard-disk limit $\sqrt{3}/2 \approx 0.866025$ of Theorem~\ref{thm:hard_disk}, always remaining strictly above the free-density equilibrium covolume $V_{\Atwo}(2\beta,\beta) < \sqrt{3}/2$.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig3_phase_diagram.pdf}
+\caption{Failure phase diagram of B\'etermin's quotient criterion $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ ($V_{\alpha,\beta} \ge 1$) in the $(\beta,\alpha)$ plane. Green dots mark the classical $(\alpha,6)$ pairs ($\alpha = 12,14,\dots,24$) verified in~\cite{Betermin2023JPA}. Above the solid red boundary, a rhombic lattice violates $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ (e.g.\ $(32,6)$); above the dashed blue boundary, the square lattice $\Ztwo$ already violates it (e.g.\ $(44,6)$, $(24,12)$, and $(17,15)$). The red boundary meets the diagonal $\alpha = \beta$ at $s_{\mathrm{global}} \approx 14.89$.}
+\label{fig:phase_diagram}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Representative Lennard--Jones / Mie exponent pairs $(\alpha,\beta)$ illustrating the failure of $\Qcal_{\alpha,\beta}(L) > \alpha/\beta$ ($V_{\alpha,\beta} < 1$) and convergence of $V_{2\beta,\beta}$ toward $\sqrt{3}/2 \approx 0.86603$.}
+\label{tab:LJ}
+\smallskip
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$(\alpha,\beta)$ & $\alpha/\beta$ & $\min_{\text{arc}}\Qcal_{\alpha,\beta}$ & $\theta_{\min}$ & $\Qcal_{\alpha,\beta}(\Ztwo)$ & $V_{\alpha,\beta}^{\text{arc}}$ & $V_{\Atwo}(\alpha,\beta)$ & $V_{\alpha,\beta} \ge 1$? \\
+\midrule
+$(12,6)$  & $2.0000$ & $2.9463$ & $76.5^\circ$ & $2.9530$ & $1.13785$ & $0.84912$ & Pass \\
+$(24,6)$  & $4.0000$ & $5.2044$ & $68.3^\circ$ & $5.6661$ & $1.02968$ & $0.86020$ & Pass \\
+$(32,6)$  & $5.3333$ & $\mathbf{5.2405}$ & $66.2^\circ$ & $6.5669$ & $\mathbf{0.99865}$ & $0.86199$ & \textbf{Fail} \\
+$(44,6)$  & $7.3333$ & $\mathbf{4.1988}$ & $64.5^\circ$ & $\mathbf{7.2376}$ & $\mathbf{0.97108}$ & $0.86326$ & \textbf{Fail} \\
+$(20,10)$ & $2.0000$ & $2.0689$ & $68.8^\circ$ & $2.1615$ & $1.00680$ & $0.86512$ & Pass \\
+$(22,11)$ & $2.0000$ & $\mathbf{1.9033}$ & $67.8^\circ$ & $2.0305$ & $\mathbf{0.99103}$ & $0.86557$ & \textbf{Fail} \\
+$(24,12)$ & $2.0000$ & $\mathbf{1.7541}$ & $67.0^\circ$ & $\mathbf{1.9188}$ & $\mathbf{0.97838}$ & $0.86579$ & \textbf{Fail} \\
+$(16,15)$ & $1.0667$ & $\mathbf{1.0632}$ & $68.7^\circ$ & $1.0683$ & $\mathbf{0.99348}$ & $0.86580$ & \textbf{Fail} \\
+$(17,15)$ & $1.1333$ & $\mathbf{1.1206}$ & $68.3^\circ$ & $\mathbf{1.1325}$ & $\mathbf{0.98874}$ & $0.86585$ & \textbf{Fail} \\
+$(30,15)$ & $2.0000$ & $\mathbf{1.3843}$ & $65.3^\circ$ & $\mathbf{1.6686}$ & $\mathbf{0.95212}$ & $0.86599$ & \textbf{Fail} \\
+$(40,20)$ & $2.0000$ & $\mathbf{0.9473}$ & $63.8^\circ$ & $\mathbf{1.4194}$ & $\mathbf{0.92800}$ & $0.86602$ & \textbf{Fail} \\
+$(60,30)$ & $2.0000$ & $\mathbf{0.4534}$ & $62.3^\circ$ & $\mathbf{1.1855}$ & $\mathbf{0.90579}$ & $0.86603$ & \textbf{Fail} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Discussion and Revised Conjecture}
+\label{sec:discussion}
+
+Our findings clarify precisely what remains true and what must be modified in the program of~\cite{Betermin2023JPA}:
+\begin{enumerate}
+\item \textbf{Validity of existing fixed-exponent theorems.} All computer-assisted results actually proved in~\cite{Betermin2023JPA}---namely Theorem~1.1 and Proposition~1.2 for $(12,6)$ and for $(\alpha,6)$ with $\alpha \in \{14,16,\dots,24\}$---lie strictly inside the green region $V_{\alpha,\beta} > 1$ of Figure~\ref{fig:phase_diagram} and remain completely unaffected.
+\item \textbf{Obstruction to the $V=1$ surrogate strategy for steep potentials.} Because $\limsup_{\beta\to\infty} V_{\gamma\beta,\beta} \le \sqrt{3}/2 < 1$, any proof of free-density triangular optimality for general $(\alpha,\beta)$ cannot rely on establishing $V_{\alpha,\beta} \ge 1$ (equivalently $\Qcal_{\alpha,\beta} > \alpha/\beta$). Instead, one must compare directly at the true equilibrium covolume $V_{\Atwo}(\alpha,\beta) < \sqrt{3}/2$, which requires the weaker inequality $\inf_{L\neq\Atwo}\Qcal_{\alpha,\beta}(L) > \zeta_{\Atwo}(\alpha)/\zeta_{\Atwo}(\beta)$ (as pursued via exact theta-function difference methods in~\cite{LuoWei2025JEMS}).
+\item \textbf{Exact phase diagram of $\Fcal_s$.} Combining B\'etermin's analytical theorem on $(2, 5.25)$~\cite{Betermin2016SIAM}, our rigorous disproof for $s > s_{\mathrm{global}}$ (and analytically for all $s \ge 16$), and our full-domain numerical evidence motivates the following sharp replacement for Conjecture~\ref{conj:betermin}:
+\end{enumerate}
+
+\begin{conjecture}[Sharp phase transition for $\Fcal_s$]
+\label{conj:revised}
+There exists a unique critical exponent $s_{\mathrm{global}} \approx 14.888016$ such that on $\Lcal(1)$:
+\begin{enumerate}
+\item[(i)] For $2 < s < s_{\mathrm{global}}$, $\Atwo$ is the unique minimizer of $\Fcal_s$ (up to rotation).
+\item[(ii)] For $s > s_{\mathrm{global}}$, the unique minimizer of $\Fcal_s$ (up to rotation) is a strictly rhombic lattice $L_{e^{i\theta^*(s)}}$ with $\theta^*(s) \in (\theta_c, \pi/2)$ strictly increasing in $s$ and obeying the asymptotic law~\eqref{eq:delta_asym} as $s \to \infty$.
+\end{enumerate}
+\end{conjecture}
+
+% ============================================================================
+\appendix
+\section{Summary of Rigorous 50-Digit Certificates}
+\label{app:certificates}
+
+All inequalities in Theorems~\ref{thm:local}--\ref{thm:rhombic} are verified by running \texttt{python3 code/verify\_all\_theorems.py} (using only Python's standard \texttt{math} and \texttt{decimal} modules at 55-digit working precision):
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:local}:} $s_0 = 2 + 4/\ln(4/3) = 15.904237987128828\ldots$; certified local threshold $s_{\mathrm{loc}} \in (15.88472999430674,\; 15.88472999430679)$ via $k_{\mathrm{cut}} = 300$.
+\item \textbf{Theorem~\ref{thm:global_Z2}:} At $s = 17$ ($k_{\mathrm{cut}} = 3$), $-\Fcal_{17}(\Atwo) \le 3.926742896226 + 0.006643934692 = 3.933386830918 < 4 < -\Fcal_{17}(\Ztwo)$. At $s = 16$ ($k_{\mathrm{cut}} = 7$), $-\Fcal_{16}(\Atwo) \le 4.086572204705 + 0.000042220409 = 4.086614425113 < 4.102268397570 = 4 + 4g_{16}(\sqrt{2}) < -\Fcal_{16}(\Ztwo)$. Certified crossing $s_{\Ztwo} \in (15.86947892641648,\; 15.86947892641661)$.
+\item \textbf{Theorem~\ref{thm:rhombic}:} At $s = 8$ ($u_{\mathrm{cut}} = 4$), $\frac{4}{s^2}\partial_{xx}\Fcal_8(i) \le -0.44314718 + 0.32611357 = -0.11703361 < 0$.
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

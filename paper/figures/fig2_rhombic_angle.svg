@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="72.58" y1="42.00" x2="72.58" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="125.46" y1="42.00" x2="125.46" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="178.35" y1="42.00" x2="178.35" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="231.23" y1="42.00" x2="231.23" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="284.12" y1="42.00" x2="284.12" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="337.00" y1="42.00" x2="337.00" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="62.00" y1="267.88" x2="337.00" y2="267.88" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="62.00" y1="232.59" x2="337.00" y2="232.59" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="62.00" y1="197.29" x2="337.00" y2="197.29" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="62.00" y1="162.00" x2="337.00" y2="162.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="62.00" y1="126.71" x2="337.00" y2="126.71" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="62.00" y1="91.41" x2="337.00" y2="91.41" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="62.00" y1="56.12" x2="337.00" y2="56.12" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="62.00" y1="56.12" x2="337.00" y2="56.12" stroke="#2563eb" stroke-width="1.00" stroke-dasharray="4 3"/>
+<line x1="62.00" y1="267.88" x2="337.00" y2="267.88" stroke="#dc2626" stroke-width="1.00" stroke-dasharray="4 3"/>
+<polyline points="62.00,267.88 64.75,267.88 67.50,267.88 70.25,267.88 71.39,267.88" fill="none" stroke="#dc2626" stroke-width="2.30" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="71.39" y1="267.88" x2="71.39" y2="203.09" stroke="#991b1b" stroke-width="1.40" stroke-dasharray="3 2"/>
+<polyline points="71.39,203.09 73.00,193.52 75.75,181.97 78.50,173.02 81.25,165.52 84.00,158.97 86.75,153.14 89.50,147.86 92.25,143.04 95.00,138.60 97.75,134.49 100.50,130.67 103.25,127.10 106.00,123.75 108.75,120.61 111.50,117.65 114.25,114.87 117.00,112.23 119.75,109.74 122.50,107.38 125.25,105.14 128.00,103.02 130.75,101.00 133.50,99.08 136.25,97.25 139.00,95.51 141.75,93.85 144.50,92.27 147.25,90.76 150.00,89.32 152.75,87.94 155.50,86.62 158.25,85.37 161.00,84.17 163.75,83.02 166.50,81.92 169.25,80.86 172.00,79.86 174.75,78.89 177.50,77.97 180.25,77.08 183.00,76.23 185.75,75.42 188.50,74.64 191.25,73.89 194.00,73.18 196.75,72.49 199.50,71.83 202.25,71.20 205.00,70.59 207.75,70.01 210.50,69.45 213.25,68.92 216.00,68.40 218.75,67.91 221.50,67.44 224.25,66.98 227.00,66.55 229.75,66.13 232.50,65.73 235.25,65.34 238.00,64.97 240.75,64.61 243.50,64.27 246.25,63.95 249.00,63.63 251.75,63.33 254.50,63.04 257.25,62.76 260.00,62.49 262.75,62.24 265.50,61.99 268.25,61.75 271.00,61.53 273.75,61.31 276.50,61.10 279.25,60.90 282.00,60.71 284.75,60.52 287.50,60.34 290.25,60.17 293.00,60.01 295.75,59.85 298.50,59.70 301.25,59.56 304.00,59.42 306.75,59.28 309.50,59.15 312.25,59.03 315.00,58.91 317.75,58.80 320.50,58.69 323.25,58.59 326.00,58.49 328.75,58.39 331.50,58.30 334.25,58.21 337.00,58.12" fill="none" stroke="#047857" stroke-width="2.30" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="71.39" cy="267.88" r="3.60" fill="#ffffff" stroke="#dc2626" stroke-width="1.60"/>
+<circle cx="71.39" cy="203.09" r="3.60" fill="#047857" stroke="#ffffff" stroke-width="1.00"/>
+<text x="83.15" y="232.59" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.5" font-weight="bold" fill="#991b1b" text-anchor="start">1st-order jump</text>
+<text x="83.15" y="252.35" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.5" font-weight="normal" fill="#991b1b" text-anchor="start">60° → 69.18°</text>
+<text x="328.54" y="52.59" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9" font-weight="normal" fill="#1d4ed8" text-anchor="end">Z<tspan baseline-shift="super" font-size="6.5">2</tspan> limit (90°)</text>
+<text x="328.54" y="262.24" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9" font-weight="normal" fill="#dc2626" text-anchor="end">A<tspan baseline-shift="sub" font-size="6.5">2</tspan> (60°)</text>
+<rect x="62.00" y="42.00" width="275.00" height="240.00" fill="none" stroke="#111827" stroke-width="1.10"/>
+<line x1="72.58" y1="282.00" x2="72.58" y2="286.00" stroke="#111827" stroke-width="1.00"/>
+<text x="72.58" y="298.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10" font-weight="normal" fill="#111111" text-anchor="middle">15</text>
+<line x1="125.46" y1="282.00" x2="125.46" y2="286.00" stroke="#111827" stroke-width="1.00"/>
+<text x="125.46" y="298.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10" font-weight="normal" fill="#111111" text-anchor="middle">20</text>
+<line x1="178.35" y1="282.00" x2="178.35" y2="286.00" stroke="#111827" stroke-width="1.00"/>
+<text x="178.35" y="298.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10" font-weight="normal" fill="#111111" text-anchor="middle">25</text>
+<line x1="231.23" y1="282.00" x2="231.23" y2="286.00" stroke="#111827" stroke-width="1.00"/>
+<text x="231.23" y="298.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10" font-weight="normal" fill="#111111" text-anchor="middle">30</text>
+<line x1="284.12" y1="282.00" x2="284.12" y2="286.00" stroke="#111827" stroke-width="1.00"/>
+<text x="284.12" y="298.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10" font-weight="normal" fill="#111111" text-anchor="middle">35</text>
+<line x1="337.00" y1="282.00" x2="337.00" y2="286.00" stroke="#111827" stroke-width="1.00"/>
+<text x="337.00" y="298.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10" font-weight="normal" fill="#111111" text-anchor="middle">40</text>
+<line x1="58.00" y1="267.88" x2="62.00" y2="267.88" stroke="#111827" stroke-width="1.00"/>
+<text x="55.00" y="271.38" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.5" font-weight="normal" fill="#111111" text-anchor="end">60°</text>
+<line x1="58.00" y1="232.59" x2="62.00" y2="232.59" stroke="#111827" stroke-width="1.00"/>
+<text x="55.00" y="236.09" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.5" font-weight="normal" fill="#111111" text-anchor="end">65°</text>
+<line x1="58.00" y1="197.29" x2="62.00" y2="197.29" stroke="#111827" stroke-width="1.00"/>
+<text x="55.00" y="200.79" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.5" font-weight="normal" fill="#111111" text-anchor="end">70°</text>
+<line x1="58.00" y1="162.00" x2="62.00" y2="162.00" stroke="#111827" stroke-width="1.00"/>
+<text x="55.00" y="165.50" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.5" font-weight="normal" fill="#111111" text-anchor="end">75°</text>
+<line x1="58.00" y1="126.71" x2="62.00" y2="126.71" stroke="#111827" stroke-width="1.00"/>
+<text x="55.00" y="130.21" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.5" font-weight="normal" fill="#111111" text-anchor="end">80°</text>
+<line x1="58.00" y1="91.41" x2="62.00" y2="91.41" stroke="#111827" stroke-width="1.00"/>
+<text x="55.00" y="94.91" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.5" font-weight="normal" fill="#111111" text-anchor="end">85°</text>
+<line x1="58.00" y1="56.12" x2="62.00" y2="56.12" stroke="#111827" stroke-width="1.00"/>
+<text x="55.00" y="59.62" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.5" font-weight="normal" fill="#111111" text-anchor="end">90°</text>
+<text x="199.50" y="326.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">Exponent <tspan font-style="italic">s</tspan></text>
+<text x="18.00" y="162.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90.0 18.00 162.00)">Optimal rhombic angle θ*(<tspan font-style="italic">s</tspan>)</text>
+<text x="199.50" y="24.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">(a) First-Order Transition &amp; Rhombic Branch</text>
+<line x1="424.00" y1="42.00" x2="424.00" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="478.40" y1="42.00" x2="478.40" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="532.80" y1="42.00" x2="532.80" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="587.20" y1="42.00" x2="587.20" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="641.60" y1="42.00" x2="641.60" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="696.00" y1="42.00" x2="696.00" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="424.00" y1="282.00" x2="696.00" y2="282.00" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="424.00" y1="224.86" x2="696.00" y2="224.86" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="424.00" y1="167.71" x2="696.00" y2="167.71" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="424.00" y1="110.57" x2="696.00" y2="110.57" stroke="#e5e7eb" stroke-width="0.80"/>
+<line x1="424.00" y1="53.43" x2="696.00" y2="53.43" stroke="#e5e7eb" stroke-width="0.80"/>
+<polyline points="424.44,49.87 427.26,54.23 430.09,57.89 432.92,61.18 435.75,64.24 438.58,67.14 441.41,69.92 444.24,72.60 447.07,75.20 449.89,77.74 452.72,80.22 455.55,82.65 458.38,85.05 461.21,87.41 464.04,89.74 466.87,92.04 469.70,94.32 472.52,96.57 475.35,98.81 478.18,101.02 481.01,103.22 483.84,105.41 486.67,107.58 489.50,109.73 492.33,111.88 495.16,114.02 497.98,116.14 500.81,118.26 503.64,120.37 506.47,122.47 509.30,124.57 512.13,126.66 514.96,128.74 517.79,130.81 520.61,132.89 523.44,134.96 526.27,137.02 529.10,139.08 531.93,141.14 534.76,143.19 537.59,145.24 540.42,147.29 543.24,149.33 546.07,151.38 548.90,153.42 551.73,155.46 554.56,157.50 557.39,159.54 560.22,161.57 563.05,163.61 565.88,165.64 568.70,167.68 571.53,169.71 574.36,171.74 577.19,173.78 580.02,175.81 582.85,177.84 585.68,179.88 588.51,181.91 591.33,183.94 594.16,185.98 596.99,188.01 599.82,190.04 602.65,192.08 605.48,194.11 608.31,196.15 611.14,198.18 613.96,200.22 616.79,202.26 619.62,204.30 622.45,206.34 625.28,208.38 628.11,210.42 630.94,212.46 633.77,214.50 636.60,216.54 639.42,218.59 642.25,220.63 645.08,222.68 647.91,224.73 650.74,226.78 653.57,228.83 656.40,230.88 659.23,232.93 662.05,234.98 664.88,237.03 667.71,239.09 670.54,241.14 673.37,243.20 676.20,245.26 679.03,247.32 681.86,249.37 684.68,251.44 687.51,253.50 690.34,255.56 693.17,257.62 696.00,259.69" fill="none" stroke="#047857" stroke-width="2.30" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="424.44,72.75 427.26,74.46 430.09,76.19 432.92,77.92 435.75,79.66 438.58,81.41 441.41,83.17 444.24,84.94 447.07,86.72 449.89,88.51 452.72,90.30 455.55,92.11 458.38,93.92 461.21,95.73 464.04,97.56 466.87,99.39 469.70,101.23 472.52,103.07 475.35,104.92 478.18,106.78 481.01,108.64 483.84,110.51 486.67,112.38 489.50,114.26 492.33,116.14 495.16,118.03 497.98,119.92 500.81,121.82 503.64,123.72 506.47,125.63 509.30,127.54 512.13,129.45 514.96,131.37 517.79,133.29 520.61,135.22 523.44,137.15 526.27,139.09 529.10,141.02 531.93,142.97 534.76,144.91 537.59,146.86 540.42,148.81 543.24,150.77 546.07,152.72 548.90,154.69 551.73,156.65 554.56,158.62 557.39,160.59 560.22,162.56 563.05,164.54 565.88,166.51 568.70,168.50 571.53,170.48 574.36,172.46 577.19,174.45 580.02,176.44 582.85,178.44 585.68,180.43 588.51,182.43 591.33,184.43 594.16,186.44 596.99,188.44 599.82,190.45 602.65,192.46 605.48,194.47 608.31,196.48 611.14,198.50 613.96,200.51 616.79,202.53 619.62,204.55 622.45,206.58 625.28,208.60 628.11,210.63 630.94,212.65 633.77,214.68 636.60,216.72 639.42,218.75 642.25,220.78 645.08,222.82 647.91,224.86 650.74,226.90 653.57,228.94 656.40,230.98 659.23,233.03 662.05,235.07 664.88,237.12 667.71,239.17 670.54,241.22 673.37,243.27 676.20,245.32 679.03,247.38 681.86,249.43 684.68,251.49 687.51,253.55 690.34,255.61 693.17,257.67 696.00,259.73" fill="none" stroke="#d97706" stroke-width="2.00" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 3"/>
+<circle cx="434.88" cy="63.32" r="3.30" fill="#047857" stroke="#ffffff" stroke-width="0.90"/>
+<circle cx="478.40" cy="101.19" r="3.30" fill="#047857" stroke="#ffffff" stroke-width="0.90"/>
+<circle cx="532.80" cy="141.77" r="3.30" fill="#047857" stroke="#ffffff" stroke-width="0.90"/>
+<circle cx="587.20" cy="180.97" r="3.30" fill="#047857" stroke="#ffffff" stroke-width="0.90"/>
+<circle cx="641.60" cy="220.16" r="3.30" fill="#047857" stroke="#ffffff" stroke-width="0.90"/>
+<circle cx="696.00" cy="259.69" r="3.30" fill="#047857" stroke="#ffffff" stroke-width="0.90"/>
+<rect x="424.00" y="42.00" width="272.00" height="240.00" fill="none" stroke="#111827" stroke-width="1.10"/>
+<line x1="424.00" y1="282.00" x2="424.00" y2="286.00" stroke="#111827" stroke-width="1.00"/>
+<text x="424.00" y="298.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10" font-weight="normal" fill="#111111" text-anchor="middle">15</text>
+<line x1="478.40" y1="282.00" x2="478.40" y2="286.00" stroke="#111827" stroke-width="1.00"/>
+<text x="478.40" y="298.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10" font-weight="normal" fill="#111111" text-anchor="middle">20</text>
+<line x1="532.80" y1="282.00" x2="532.80" y2="286.00" stroke="#111827" stroke-width="1.00"/>
+<text x="532.80" y="298.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10" font-weight="normal" fill="#111111" text-anchor="middle">25</text>
+<line x1="587.20" y1="282.00" x2="587.20" y2="286.00" stroke="#111827" stroke-width="1.00"/>
+<text x="587.20" y="298.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10" font-weight="normal" fill="#111111" text-anchor="middle">30</text>
+<line x1="641.60" y1="282.00" x2="641.60" y2="286.00" stroke="#111827" stroke-width="1.00"/>
+<text x="641.60" y="298.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10" font-weight="normal" fill="#111111" text-anchor="middle">35</text>
+<line x1="696.00" y1="282.00" x2="696.00" y2="286.00" stroke="#111827" stroke-width="1.00"/>
+<text x="696.00" y="298.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10" font-weight="normal" fill="#111111" text-anchor="middle">40</text>
+<line x1="420.00" y1="282.00" x2="424.00" y2="282.00" stroke="#111827" stroke-width="1.00"/>
+<text x="417.00" y="285.50" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.2" font-weight="normal" fill="#111111" text-anchor="end">10<tspan baseline-shift="super" font-size="6.6">−2.5</tspan></text>
+<line x1="420.00" y1="224.86" x2="424.00" y2="224.86" stroke="#111827" stroke-width="1.00"/>
+<text x="417.00" y="228.36" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.2" font-weight="normal" fill="#111111" text-anchor="end">10<tspan baseline-shift="super" font-size="6.6">−2.0</tspan></text>
+<line x1="420.00" y1="167.71" x2="424.00" y2="167.71" stroke="#111827" stroke-width="1.00"/>
+<text x="417.00" y="171.21" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.2" font-weight="normal" fill="#111111" text-anchor="end">10<tspan baseline-shift="super" font-size="6.6">−1.5</tspan></text>
+<line x1="420.00" y1="110.57" x2="424.00" y2="110.57" stroke="#111827" stroke-width="1.00"/>
+<text x="417.00" y="114.07" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.2" font-weight="normal" fill="#111111" text-anchor="end">10<tspan baseline-shift="super" font-size="6.6">−1.0</tspan></text>
+<line x1="420.00" y1="53.43" x2="424.00" y2="53.43" stroke="#111827" stroke-width="1.00"/>
+<text x="417.00" y="56.93" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.2" font-weight="normal" fill="#111111" text-anchor="end">10<tspan baseline-shift="super" font-size="6.6">−0.5</tspan></text>
+<rect x="434.00" y="230.00" width="165.00" height="44.00" fill="#ffffff" fill-opacity="0.960" stroke="#374151" stroke-width="0.80"/>
+<line x1="442.00" y1="245.00" x2="462.00" y2="245.00" stroke="#047857" stroke-width="2.30"/>
+<text x="468.00" y="248.50" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.2" font-weight="normal" fill="#111111" text-anchor="start">Exact δ<tspan baseline-shift="sub" font-size="6.6">s</tspan> = π/2 − θ*(<tspan font-style="italic">s</tspan>)</text>
+<line x1="442.00" y1="262.00" x2="462.00" y2="262.00" stroke="#d97706" stroke-width="2.00" stroke-dasharray="6 3"/>
+<text x="468.00" y="265.50" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="9.2" font-weight="normal" fill="#111111" text-anchor="start">Asymptotic Theorem 3</text>
+<text x="560.00" y="326.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">Exponent <tspan font-style="italic">s</tspan></text>
+<text x="366.00" y="162.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="10.5" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90.0 366.00 162.00)">Shear angle δ<tspan baseline-shift="sub" font-size="7.6">s</tspan> (rad, log scale)</text>
+<text x="560.00" y="24.00" font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">(b) Exponential Approach to Z<tspan baseline-shift="super" font-size="8.3">2</tspan> Saddle</text>
+</svg>
