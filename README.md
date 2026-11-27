@@ -4,6 +4,8 @@
 
 ---
 
+> **Rendering note / 渲染说明:** GitHub's Markdown pipeline applies emphasis parsing to underscores before it extracts `$...$` math, so subscripts like `\mathsf{A}_2` can lose their `_` and a few formulas below may fall back to raw TeX in the browser. The authoritative typeset version is [`paper/paper_preview.pdf`](paper/paper_preview.pdf); a single-file browser edition is [`preview/paper_preview.html`](preview/paper_preview.html). Cloning and reading `paper/main.tex` is unaffected.
+
 ## Overview / 概述
 
 This repository contains a complete, publication-ready mathematical physics paper, rigorous 50-digit analytical certificates, and zero-dependency verification and figure-generation code disproving **Conjecture 1** of:
