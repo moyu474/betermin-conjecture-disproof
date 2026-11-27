@@ -10,31 +10,31 @@
 
 ## Overview / 概述
 
-This repository contains a complete, publication-ready mathematical physics paper, rigorous 50-digit analytical certificates, and zero-dependency verification and figure-generation code disproving **Conjecture 1** of:
+This repository contains a complete mathematical physics manuscript, outward-rounded 60-digit interval arithmetic certificates, and zero-dependency verification and figure-generation code disproving **Conjecture 1.3** (arXiv v3 numbering) of:
 
 > Laurent Bétermin, *"Optimality of the triangular lattice for Lennard–Jones type lattice energies: a computer-assisted method"*, ***Journal of Physics A: Mathematical and Theoretical***, **56**(14), 145204 (2023), [`arXiv:2104.09795v3`](https://arxiv.org/abs/2104.09795), DOI: [`10.1088/1751-8121/acc21d`](https://doi.org/10.1088/1751-8121/acc21d).
 
-Conjecture 1 asserted that for all $`s > 2`$, the unit-density triangular lattice $`\mathsf{A}_2`$ is the unique minimizer among 2D unit-density Bravais lattices of
+Conjecture 1.3 asserted that for all $`s > 2`$, the unit-density triangular lattice $`\mathsf{A}_2`$ is the unique minimizer among 2D unit-density Bravais lattices of
 
 ```math
-\mathcal{F}_s(L) := -{\sum}'_{p \in L} \frac{s\log|p| + 1}{|p|^s} = s\,\partial_s \zeta_L(s) - \zeta_L(s),
+\mathcal{F}_s(L) := -{\sum}'_{p \in L} \frac{s\log|p| + 1}{|p|^s} = s\,\partial_s \zeta_L(s) - \zeta_L(s).
 ```
 
-equivalently that $`\mathcal{Q}_{\alpha,\beta}(L) := \frac{\zeta_L(\alpha)-\zeta_{\mathsf{A}_2}(\alpha)}{\zeta_L(\beta)-\zeta_{\mathsf{A}_2}(\beta)} > \frac{\alpha}{\beta}`$ holds for all $`2 < \beta < \alpha`$ and all unit-density lattices $`L \neq \mathsf{A}_2`$.
+Strict minimality of $`\mathcal{F}_s`$ at $`\mathsf{A}_2`$ for all $`s > 2`$ implies the strict Epstein zeta quotient inequality $`\mathcal{Q}_{\alpha,\beta}(L) := \frac{\zeta_L(\alpha)-\zeta_{\mathsf{A}_2}(\alpha)}{\zeta_L(\beta)-\zeta_{\mathsf{A}_2}(\beta)} > \frac{\alpha}{\beta}`$ for all $`2 < \beta < \alpha`$ and $`L \neq \mathsf{A}_2`$ (while the non-strict condition $`\inf_{L\neq\mathsf{A}_2}\mathcal{Q}_{\alpha,\beta}(L) \ge \alpha/\beta`$ is equivalent to $`V_{\alpha,\beta} \ge 1`$). Throughout the manuscript and verification suite, **analytic proofs**, **outward-rounded 60-digit interval certificates**, and **unverified floating-point rhombic-arc numerical observations** are strictly separated.
 
 ---
 
 ## Main Results / 核心定理
 
-### Theorem 1 — Three-line computer-free local disproof & exact threshold $`s_{\mathrm{loc}}`$
+### Theorem 1 — Three-line computer-free local disproof & certified threshold $`s_{\mathrm{loc}}`$
 
-Using the hyperbolic Laplacian eigenvalue equation for real-analytic Eisenstein series,
+Using the hyperbolic Laplacian eigenvalue equation for real-analytic Eisenstein series and the elliptic stabilizer $`T(z) = \frac{1}{1-z} \in \operatorname{PSL}(2,\mathbb{Z})`$ fixing $`z_0 = e^{i\pi/3}`$,
 
 ```math
 \Delta_{\mathbb{H}} \mathcal{F}_s(L_z) = \frac{s^2}{4}{\sum}'_{p \in L_z} \frac{1 - (s - 2)\log|p|}{|p|^s}, \qquad \operatorname{Hess}\mathcal{F}_s(z_0) = \frac{2}{3}\,\Delta_{\mathbb{H}}\mathcal{F}_s(\mathsf{A}_2)\,I_2.
 ```
 
-For every $`s > 2 + \frac{4}{\ln(4/3)} \approx 15.904238`$, **every term** is strictly negative, so $`\mathsf{A}_2`$ is a **strict local maximizer**. Certified local threshold:
+For every $`s > 2 + \frac{4}{\ln(4/3)} \approx 15.904238`$, **every term** is strictly negative, so $`\mathsf{A}_2`$ is a **strict local maximizer**. Outward-rounded 60-digit interval arithmetic certifies $`\widetilde{H}'(s) < -0.4270 < 0`$ on $`[15.8, s_0]`$ and the unique root enclosure:
 
 ```math
 s_{\mathrm{loc}} \in (15.88472999430674,\; 15.88472999430679).
@@ -42,23 +42,25 @@ s_{\mathrm{loc}} \in (15.88472999430674,\; 15.88472999430679).
 
 ### Theorem 2 — Analytical global disproof via $`\mathbb{Z}^2`$
 
-For all $`s > 2`$, $`\mathcal{F}_s(\mathbb{Z}^2) < -4`$ and $`s \mapsto \mathcal{F}_s(\mathsf{A}_2)`$ is strictly increasing toward $`0`$. A single-shell Voronoi–Stieltjes bound at $`s = 17`$ proves $`-\mathcal{F}_{17}(\mathsf{A}_2) \le 3.9334 < 4`$, hence $`\mathcal{F}_s(\mathbb{Z}^2) < -4 < \mathcal{F}_s(\mathsf{A}_2)`$ for all $`s \ge 17`$ (extended analytically to all $`s \ge 16`$ via three shells). Certified crossing:
+For all $`s > 2`$, $`\mathcal{F}_s(\mathbb{Z}^2) < -4`$ and $`s \mapsto \mathcal{F}_s(\mathsf{A}_2)`$ is strictly increasing toward $`0`$. A single-shell Voronoi–Stieltjes bound at $`s = 17`$ proves $`-\mathcal{F}_{17}(\mathsf{A}_2) < 3.933387 < 4`$, hence $`\mathcal{F}_s(\mathbb{Z}^2) < -4 < \mathcal{F}_s(\mathsf{A}_2)`$ for all $`s \ge 17`$ (extended analytically to all $`s \ge 16`$ via three shells and $`\Delta'(s) < -0.1189 < 0`$ on $`[15.8, 17]`$). Outward-rounded crossing enclosure:
 
 ```math
 s_{\mathbb{Z}^2} \in (15.86947892641648,\; 15.86947892641661).
 ```
 
-### Theorem 3 — Saddle instability of $`\mathbb{Z}^2`$, first-order rhombic transition, & large-$`s`$ asymptotics
+### Theorem 3 — Saddle instability of $`\mathbb{Z}^2`$, local rhombic expansion, & certified witness at $`s = 15`$
 
-For all $`s \ge 8`$, $`\partial_{xx}\mathcal{F}_s(\mathbb{Z}^2) < 0 < \partial_{yy}\mathcal{F}_s(\mathbb{Z}^2)`$, so $`\mathbb{Z}^2`$ is always a saddle point. Global optimality of $`\mathsf{A}_2`$ breaks down earlier via a **first-order rhombic transition** at $`s_{\mathrm{global}} \approx 14.888016`$ ($`\theta_c \approx 69.178^\circ`$), and as $`s \to \infty`$ the optimal rhombic shear angle obeys
+For all $`s \ge 8`$, $`\partial_{xx}\mathcal{F}_s(\mathbb{Z}^2) < 0 < \partial_{yy}\mathcal{F}_s(\mathbb{Z}^2)`$ (proved analytically via explicit shell-and-tail bounds), so $`\mathbb{Z}^2`$ is always a strict saddle point. Along the rhombic arc $`z = e^{i(\pi/2-\delta)}`$, for every fixed $`s > 2`$ we derive the local Taylor expansion $`c_2(s)\delta^2 + c_4(s)\delta^4 + O_s(\delta^6)`$ with exact coefficient asymptotics $`c_2(s) = -\frac{s^2(s\ln 2 - 2)}{4\cdot 2^{s/2}}(1 + O(2^{-s/2}))`$ and $`c_4(s) = \frac{s^2}{8} + O(s^5 2^{-s/2})`$. Moreover, outward-rounded interval arithmetic certifies at $`s = 15`$ and $`\theta_* = 70.2238^\circ`$ that
 
 ```math
-\frac{\pi}{2} - \theta^*(s) \;\sim\; \sqrt{(s\ln 2 - 2)\,2^{-s/2}}.
+H(15) > 0.12827 > 0, \qquad \mathcal{F}_{15}(L_{e^{i\theta_*}}) - \mathcal{F}_{15}(\mathsf{A}_2) < -0.005631 < 0,
 ```
 
-### Theorem 4 — Universal failure of $`\mathcal{Q}_{\alpha,\beta}(L) > \alpha/\beta`$ for every fixed $`\beta > 2`$
+proving global optimality of $`\mathsf{A}_2`$ breaks down strictly prior to both $`s_{\mathbb{Z}^2}`$ and $`s_{\mathrm{loc}}`$ while $`\mathsf{A}_2`$ remains locally stable. (Numerical scans restricted to the rhombic arc observe a competing-branch crossing at $`s_{\mathrm{arc}} \approx 14.888016`$, $`\theta_{\mathrm{arc}} \approx 69.178^\circ`$, and shear angles tracking the heuristic scaling $`\delta_{\mathrm{heur}}(s) = \sqrt{(s\ln 2 - 2)\,2^{-s/2}}`$; global uniqueness, monotonicity, and large-$`s`$ minimizer localization are formulated as Conjecture 2.)
 
-The quotient inequality fails for all $`16 \le \beta < \alpha`$ via $`\mathbb{Z}^2`$, and for **every** fixed attractive exponent $`\beta > 2`$ once $`\alpha`$ is sufficiently large (including classical van der Waals $`\beta = 6`$: failing at $`\alpha = 32`$ via a rhombic lattice and $`\alpha = 44`$ via $`\mathbb{Z}^2`$, as well as $`2:1`$ Mie potentials $`(22,11)`$ and $`(24,12)`$).
+### Theorem 4 — Universal failure of $`\mathcal{Q}_{\alpha,\beta}(L) \ge \alpha/\beta`$ for every fixed $`\beta > 2`$
+
+The quotient criterion fails strictly for all $`s_{\mathbb{Z}^2} \le \beta < \alpha`$ (in particular $`16 \le \beta < \alpha`$) via $`\mathbb{Z}^2`$, and for **every** fixed attractive exponent $`\beta > 2`$ once $`\alpha`$ is sufficiently large. Outward-rounded 60-digit interval arithmetic certifies strict counterexamples for classical van der Waals $`\beta = 6`$ at $`(32,6)`$ (rhombic $`66.2^\circ`$) and $`(44,6)`$ ($`\mathbb{Z}^2`$ and rhombic $`64.5^\circ`$), as well as $`(22,11)`$, $`(24,12)`$, and $`(17,15)`$.
 
 ### Theorem 5 — Hard-disk upper bound on $`V_{\alpha,\beta}`$
 
@@ -70,15 +72,15 @@ Along every steep-potential ray $`\alpha = \gamma\beta`$ ($`\gamma > 1`$), $`\li
 
 - [`paper/main.tex`](paper/main.tex) — Complete publication-ready LaTeX manuscript (compatible with `pdflatex` + `bibtex` and direct arXiv upload).
 - [`paper/references.bib`](paper/references.bib) — Verified BibTeX bibliography.
-- [`paper/figures/`](paper/figures/) — Publication-grade vector figures in native PDF, SVG, and 2× PNG formats:
-  - `fig1_energy_curves.{pdf,svg,png}`
-  - `fig2_rhombic_angle.{pdf,svg,png}`
-  - `fig3_phase_diagram.{pdf,svg,png}`
+- [`paper/figures/`](paper/figures/) — Publication-grade vector figures in native PDF and SVG formats:
+  - `fig1_energy_curves.{pdf,svg}`
+  - `fig2_rhombic_angle.{pdf,svg}`
+  - `fig3_phase_diagram.{pdf,svg}`
 - [`paper/paper_preview.pdf`](paper/paper_preview.pdf) — Ready-to-read compiled PDF edition of the full manuscript with typeset mathematics and embedded vector figures.
 - [`docs/index.html`](docs/index.html) — GitHub Pages static web edition of the full manuscript (KaTeX + inline vector SVG figures).
-- [`code/verify_all_theorems.py`](code/verify_all_theorems.py) — Zero-dependency Python 3 (stdlib only) 50-digit verification & certificate script.
+- [`code/verify_all_theorems.py`](code/verify_all_theorems.py) — Zero-dependency Python 3 (stdlib only) script partitioned into Part A (60-digit outward-rounded interval certificates) and Part B (exploratory rhombic-arc scans).
 - [`code/generate_figures.py`](code/generate_figures.py) — Zero-dependency Python 3 vector SVG + PDF figure generator.
-- [`code/results.json`](code/results.json) — Machine-verified numerical data shared by the manuscript and figures.
+- [`code/results.json`](code/results.json) — Structured output separating `certificates` from `numerical_observations`.
 - [`preview/paper_preview.html`](preview/paper_preview.html) — Source HTML preview generated from `paper/main.tex`.
 - [`preview/build_preview_pdf.py`](preview/build_preview_pdf.py) — Zero-dependency generator that produces the preview HTML and PDF from `paper/main.tex`.
 - [`LICENSE`](LICENSE) — Code under MIT, manuscript/figures/data under CC BY 4.0.
@@ -104,7 +106,7 @@ If you use this manuscript, proofs, or verification code, please cite:
 
 ## Reproduction & Compilation / 复现与编译
 
-Run the 50-digit rigorous audit and regenerate all figures (Python 3 standard library only, no third-party packages required):
+Run the outward-rounded interval verification suite and regenerate all figures (Python 3 standard library only, no third-party packages required):
 
 ```bash
 python3 code/verify_all_theorems.py

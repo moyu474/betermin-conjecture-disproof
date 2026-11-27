@@ -327,7 +327,7 @@ class VectorCanvas:
 
 
 def build_fig1(data: dict, fig_dir: Path):
-    """Fig 1: F_s(A_2), F_s(Z^2), and global minimizer min_L F_s(L) on s in [13, 24]."""
+    """Fig 1: F_s(A_2), F_s(Z^2), and rhombic-arc minimizer on s in [13, 24]."""
     W, H = 640, 400
     ml, mr, mt, mb = 74, 28, 36, 56
     pw, ph = W - ml - mr, H - mt - mb
@@ -339,11 +339,13 @@ def build_fig1(data: dict, fig_dir: Path):
 
     c = VectorCanvas(W, H)
 
-    # Shaded failure region s > s_global
-    s_glob = data["theorem3"]["s_global"]
-    s_z2 = data["theorem2"]["s_Z2"]
-    s_loc = data["theorem1"]["s_local"]
-    c.rect(sx(s_glob), mt, sx(xmax) - sx(s_glob), ph, fill="#fee2e2", opacity=0.45)
+    # Shaded failure region s > s_arc (rhombic-arc competing branch)
+    obs = data["numerical_observations"]
+    certs = data["certificates"]
+    s_arc = obs["s_arc"]
+    s_z2 = certs["theorem2"]["s_Z2_mid"]
+    s_loc = certs["theorem1"]["s_local_mid"]
+    c.rect(sx(s_arc), mt, sx(xmax) - sx(s_arc), ph, fill="#fee2e2", opacity=0.45)
 
     # Grid lines
     for xv in range(13, 25):
@@ -358,18 +360,18 @@ def build_fig1(data: dict, fig_dir: Path):
     c.text_rich(ml + 6, sy(-4.0) - 5, [("Asymptotic bound ", "n"), ("F", "it"), ("s", "sub"), ("(Z", "n"), ("2", "sup"), (") < \u22124", "n")], size=9.5, color="#4b5563")
 
     # Vertical threshold markers
-    c.line(sx(s_glob), mt, sx(s_glob), mt + ph, stroke="#b91c1c", width=1.2, dash="5 3")
+    c.line(sx(s_arc), mt, sx(s_arc), mt + ph, stroke="#b91c1c", width=1.2, dash="5 3")
     c.line(sx(s_z2), mt, sx(s_z2), mt + ph, stroke="#1d4ed8", width=1.0, dash="2 2")
 
     # Plot curves
-    pts = data["fig1_data"]
+    pts = obs["fig1_data"]
     c.polyline([(sx(p["s"]), sy(p["F_A2"])) for p in pts], stroke="#dc2626", width=2.2)
     c.polyline([(sx(p["s"]), sy(p["F_Z2"])) for p in pts], stroke="#2563eb", width=2.1, dash="7 3")
-    c.polyline([(sx(p["s"]), sy(p["F_min"])) for p in pts], stroke="#047857", width=2.4)
+    c.polyline([(sx(p["s"]), sy(p["F_arc_min"])) for p in pts], stroke="#047857", width=2.4)
 
     # Key points
-    f_glob = data["theorem3"]["F_at_s_global"]
-    c.circle(sx(s_glob), sy(f_glob), 4.0, fill="#b91c1c", stroke="#ffffff", stroke_width=1.0)
+    f_arc = obs["F_at_s_arc"]
+    c.circle(sx(s_arc), sy(f_arc), 4.0, fill="#b91c1c", stroke="#ffffff", stroke_width=1.0)
     f_cross = -4.1074
     for i in range(len(pts) - 1):
         if pts[i]["s"] <= s_z2 <= pts[i + 1]["s"]:
@@ -379,11 +381,11 @@ def build_fig1(data: dict, fig_dir: Path):
     c.circle(sx(s_z2), sy(f_cross), 4.0, fill="#1d4ed8", stroke="#ffffff", stroke_width=1.0)
 
     # Annotations
-    c.text_rich(sx(s_glob) - 6, mt + 18, [("s", "it"), ("global", "sub"), (" = 14.888", "n")], size=10, color="#991b1b", anchor="end", bold=True)
-    c.text(sx(s_glob) - 6, mt + 31, "(1st-order rhombic)", size=9, color="#991b1b", anchor="end")
-    c.text_rich(sx(s_z2) + 6, mt + 18, [("s", "it"), ("Z\u00b2", "sub"), (" = 15.869", "n")], size=10, color="#1e40af", anchor="start", bold=True)
-    c.text_rich(sx(s_z2) + 6, mt + 31, [("s", "it"), ("loc", "sub"), (" = 15.885", "n")], size=9.5, color="#1e40af", anchor="start")
-    c.text(sx(20.4), sy(-3.14), "Conjecture 1 FAILS", size=10.5, color="#991b1b", anchor="middle", bold=True)
+    c.text_rich(sx(s_arc) - 6, mt + 18, [("s", "it"), ("arc", "sub"), (" \u2248 14.888", "n")], size=10, color="#991b1b", anchor="end", bold=True)
+    c.text(sx(s_arc) - 6, mt + 31, "(rhombic-arc crossing)", size=8.8, color="#991b1b", anchor="end")
+    c.text_rich(sx(s_z2) + 6, mt + 18, [("s", "it"), ("Z\u00b2", "sub"), (" \u2248 15.869", "n")], size=10, color="#1e40af", anchor="start", bold=True)
+    c.text_rich(sx(s_z2) + 6, mt + 31, [("s", "it"), ("loc", "sub"), (" \u2248 15.885", "n")], size=9.5, color="#1e40af", anchor="start")
+    c.text(sx(20.4), sy(-3.14), "Conjecture 1.3 FAILS", size=10.5, color="#991b1b", anchor="middle", bold=True)
 
     # Axes frame & ticks
     c.rect(ml, mt, pw, ph, stroke="#111827", stroke_width=1.2)
@@ -402,23 +404,24 @@ def build_fig1(data: dict, fig_dir: Path):
     c.text_rich(ml + pw / 2, 20, [("Breakdown of Triangular Optimality for ", "n"), ("F", "it"), ("s", "sub"), ("(", "n"), ("L", "it"), (") on Unit-Density 2D Lattices", "n")], size=12.5, anchor="middle", bold=True)
 
     # Legend box (bottom-right)
-    lx, ly, lw, lh = sx(18.7), sy(-4.15), 192, 68
+    lx, ly, lw, lh = sx(18.5), sy(-4.15), 204, 68
     c.rect(lx, ly, lw, lh, fill="#ffffff", stroke="#374151", stroke_width=0.9, opacity=0.96)
     c.line(lx + 10, ly + 16, lx + 34, ly + 16, stroke="#dc2626", width=2.2)
     c.text_rich(lx + 42, ly + 20, [("Triangular lattice ", "n"), ("F", "it"), ("s", "sub"), ("(A", "n"), ("2", "sub"), (")", "n")], size=10)
     c.line(lx + 10, ly + 35, lx + 34, ly + 35, stroke="#2563eb", width=2.1, dash="7 3")
     c.text_rich(lx + 42, ly + 39, [("Square lattice ", "n"), ("F", "it"), ("s", "sub"), ("(Z", "n"), ("2", "sup"), (")", "n")], size=10)
     c.line(lx + 10, ly + 54, lx + 34, ly + 54, stroke="#047857", width=2.4)
-    c.text(lx + 42, ly + 58, "Global min (rhombic arc)", size=10)
+    c.text_rich(lx + 42, ly + 58, [("Rhombic-arc min (|", "n"), ("z", "it"), ("| = 1)", "n")], size=10)
 
     c.save(fig_dir / "fig1_energy_curves.svg", fig_dir / "fig1_energy_curves.pdf")
 
 
 def build_fig2(data: dict, fig_dir: Path):
-    """Fig 2: Two-panel plot: (a) optimal rhombic angle theta*(s) showing 1st-order jump;
-    (b) log-scale validation of asymptotic law pi/2 - theta*(s) ~ sqrt((s ln 2 - 2) 2^(-s/2))."""
+    """Fig 2: Two-panel plot: (a) rhombic-arc minimizer angle theta_arc(s) showing competing-branch jump;
+    (b) log-scale comparison with heuristic shear scaling sqrt((s ln 2 - 2) 2^(-s/2))."""
     W, H = 720, 340
     c = VectorCanvas(W, H)
+    obs = data["numerical_observations"]
 
     # Panel (a) left
     ml1, mt1, pw1, ph1 = 62, 42, 275, 240
@@ -435,19 +438,19 @@ def build_fig2(data: dict, fig_dir: Path):
     c.line(ml1, sy1(90.0), ml1 + pw1, sy1(90.0), stroke="#2563eb", width=1.0, dash="4 3")
     c.line(ml1, sy1(60.0), ml1 + pw1, sy1(60.0), stroke="#dc2626", width=1.0, dash="4 3")
 
-    s_glob = data["theorem3"]["s_global"]
-    th_c = data["theorem3"]["theta_c_deg"]
-    pts2 = data["fig2_data"]
-    pre = [(sx1(p["s"]), sy1(60.0)) for p in pts2 if p["s"] < s_glob] + [(sx1(s_glob), sy1(60.0))]
-    post = [(sx1(s_glob), sy1(th_c))] + [(sx1(p["s"]), sy1(p["theta_deg"])) for p in pts2 if p["s"] >= s_glob]
+    s_arc = obs["s_arc"]
+    th_arc = obs["theta_arc_deg"]
+    pts2 = obs["fig2_data"]
+    pre = [(sx1(p["s"]), sy1(60.0)) for p in pts2 if p["s"] < s_arc] + [(sx1(s_arc), sy1(60.0))]
+    post = [(sx1(s_arc), sy1(th_arc))] + [(sx1(p["s"]), sy1(p["theta_deg"])) for p in pts2 if p["s"] >= s_arc]
 
     c.polyline(pre, stroke="#dc2626", width=2.3)
-    c.line(sx1(s_glob), sy1(60.0), sx1(s_glob), sy1(th_c), stroke="#991b1b", width=1.4, dash="3 2")
+    c.line(sx1(s_arc), sy1(60.0), sx1(s_arc), sy1(th_arc), stroke="#991b1b", width=1.4, dash="3 2")
     c.polyline(post, stroke="#047857", width=2.3)
-    c.circle(sx1(s_glob), sy1(60.0), 3.6, fill="#ffffff", stroke="#dc2626", stroke_width=1.6)
-    c.circle(sx1(s_glob), sy1(th_c), 3.6, fill="#047857", stroke="#ffffff", stroke_width=1.0)
+    c.circle(sx1(s_arc), sy1(60.0), 3.6, fill="#ffffff", stroke="#dc2626", stroke_width=1.6)
+    c.circle(sx1(s_arc), sy1(th_arc), 3.6, fill="#047857", stroke="#ffffff", stroke_width=1.0)
 
-    c.text(sx1(16.0), sy1(65.0), "1st-order jump", size=9.5, color="#991b1b", bold=True)
+    c.text(sx1(16.0), sy1(65.0), "Arc branch jump", size=9.3, color="#991b1b", bold=True)
     c.text(sx1(16.0), sy1(62.2), "60\u00b0 \u2192 69.18\u00b0", size=9.5, color="#991b1b")
     c.text_rich(sx1(39.2), sy1(90.5), [("Z", "n"), ("2", "sup"), (" limit (90\u00b0)", "n")], size=9, color="#1d4ed8", anchor="end")
     c.text_rich(sx1(39.2), sy1(60.8), [("A", "n"), ("2", "sub"), (" (60\u00b0)", "n")], size=9, color="#dc2626", anchor="end")
@@ -461,10 +464,10 @@ def build_fig2(data: dict, fig_dir: Path):
         c.text(ml1 - 7, sy1(yv) + 3.5, f"{yv}\u00b0", size=9.5, anchor="end")
 
     c.text_rich(ml1 + pw1 / 2, H - 14, [("Exponent ", "n"), ("s", "it")], size=11, anchor="middle", bold=True)
-    c.text_rich(18, mt1 + ph1 / 2, [("Optimal rhombic angle \u03b8*(", "n"), ("s", "it"), (")", "n")], size=11, anchor="middle", bold=True, rotate=-90)
-    c.text(ml1 + pw1 / 2, 24, "(a) First-Order Transition & Rhombic Branch", size=11.5, anchor="middle", bold=True)
+    c.text_rich(18, mt1 + ph1 / 2, [("Rhombic-arc angle \u03b8", "n"), ("arc", "sub"), ("(", "n"), ("s", "it"), (")", "n")], size=11, anchor="middle", bold=True, rotate=-90)
+    c.text(ml1 + pw1 / 2, 24, "(a) Rhombic-Arc Branch Crossing", size=11.5, anchor="middle", bold=True)
 
-    # Panel (b) right: log10(delta_s) vs s for s in [15, 40]
+    # Panel (b) right: log10(delta_arc) vs s for s in [15, 40]
     ml2, mt2, pw2, ph2 = 424, 42, 272, 240
     xmin2, xmax2 = 15.0, 40.0
     ymin2, ymax2 = -2.5, -0.4  # log10 scale
@@ -478,9 +481,9 @@ def build_fig2(data: dict, fig_dir: Path):
 
     valid = [p for p in pts2 if p["delta_num"] is not None and p["s"] >= 15.0]
     c.polyline([(sx2(p["s"]), sy2(math.log10(p["delta_num"]))) for p in valid], stroke="#047857", width=2.3)
-    c.polyline([(sx2(p["s"]), sy2(math.log10(p["delta_asym"]))) for p in valid], stroke="#d97706", width=2.0, dash="6 3")
+    c.polyline([(sx2(p["s"]), sy2(math.log10(p["delta_heur"]))) for p in valid], stroke="#d97706", width=2.0, dash="6 3")
 
-    for row in data["theorem3"]["asym_table"]:
+    for row in obs["arc_table"]:
         if row["s"] in (16, 20, 25, 30, 35, 40):
             c.circle(sx2(row["s"]), sy2(math.log10(row["delta_num"])), 3.3, fill="#047857", stroke="#ffffff", stroke_width=0.9)
 
@@ -493,23 +496,22 @@ def build_fig2(data: dict, fig_dir: Path):
         c.text_rich(ml2 - 7, sy2(yv) + 3.5, [("10", "n"), (exp_str, "sup")], size=9.2, anchor="end")
 
     # Legend in Panel (b)
-    lx, ly, lw, lh = ml2 + 10, mt2 + ph2 - 52, 165, 44
+    lx, ly, lw, lh = ml2 + 10, mt2 + ph2 - 52, 178, 44
     c.rect(lx, ly, lw, lh, fill="#ffffff", stroke="#374151", stroke_width=0.8, opacity=0.96)
     c.line(lx + 8, ly + 15, lx + 28, ly + 15, stroke="#047857", width=2.3)
-    c.text_rich(lx + 34, ly + 18.5, [("Exact \u03b4", "n"), ("s", "sub"), (" = \u03c0/2 \u2212 \u03b8*(", "n"), ("s", "it"), (")", "n")], size=9.2)
+    c.text_rich(lx + 34, ly + 18.5, [("Arc scan \u03b4", "n"), ("arc", "sub"), (" = \u03c0/2 \u2212 \u03b8", "n"), ("arc", "sub"), ("(", "n"), ("s", "it"), (")", "n")], size=9.0)
     c.line(lx + 8, ly + 32, lx + 28, ly + 32, stroke="#d97706", width=2.0, dash="6 3")
-    c.text(lx + 34, ly + 35.5, "Asymptotic Theorem 3", size=9.2)
+    c.text_rich(lx + 34, ly + 35.5, [("Heuristic scaling \u03b4", "n"), ("heur", "sub"), ("(", "n"), ("s", "it"), (")", "n")], size=9.0)
 
     c.text_rich(ml2 + pw2 / 2, H - 14, [("Exponent ", "n"), ("s", "it")], size=11, anchor="middle", bold=True)
-    c.text_rich(366, mt2 + ph2 / 2, [("Shear angle \u03b4", "n"), ("s", "sub"), (" (rad, log scale)", "n")], size=10.5, anchor="middle", bold=True, rotate=-90)
+    c.text_rich(366, mt2 + ph2 / 2, [("Shear angle \u03b4", "n"), ("arc", "sub"), (" (rad, log scale)", "n")], size=10.5, anchor="middle", bold=True, rotate=-90)
     c.text_rich(ml2 + pw2 / 2, 24, [("(b) Exponential Approach to Z", "n"), ("2", "sup"), (" Saddle", "n")], size=11.5, anchor="middle", bold=True)
 
     c.save(fig_dir / "fig2_rhombic_angle.svg", fig_dir / "fig2_rhombic_angle.pdf")
 
 
 def build_fig3(data: dict, fig_dir: Path):
-    """Fig 3: Phase diagram in the (beta, alpha) exponent plane showing where Betermin's
-    criterion Q_{alpha,beta}(L) > alpha/beta (V_{alpha,beta} >= 1) holds vs fails."""
+    """Fig 3: Rhombic-arc failure diagram in the (beta, alpha) exponent plane for V_{alpha,beta} >= 1."""
     W, H = 640, 420
     ml, mr, mt, mb = 70, 28, 38, 56
     pw, ph = W - ml - mr, H - mt - mb
@@ -520,21 +522,32 @@ def build_fig3(data: dict, fig_dir: Path):
     def sy(y): return mt + (ymax - y) / (ymax - ymin) * ph
 
     c = VectorCanvas(W, H)
+    obs = data["numerical_observations"]
 
     # Lower unphysical region alpha <= beta
     c.polygon([(sx(4), sy(4)), (sx(20), sy(20)), (sx(20), sy(4))], fill="#e5e7eb", opacity=0.75)
 
-    # Shaded failure regions using boundary points
-    bnd = data["theorem4_5"]["fig3_boundary"]
-    # Above alpha_rhom: red tint (criterion fails via rhombic lattice)
-    rhom_poly = [(sx(p["beta"]), sy(min(ymax, p["alpha_rhom"]))) for p in bnd if p["beta"] <= xmax]
-    rhom_poly += [(sx(xmax), sy(ymax)), (sx(xmin), sy(ymax))]
-    c.polygon(rhom_poly, fill="#fecaca", opacity=0.45)
+    # Shaded failure regions using sign-bracketed boundary points (skip None points cleanly)
+    bnd = obs["fig3_boundary_arc_scan"]
+    # Above alpha_rhom: red tint (exploratory rhombic-arc failure locus)
+    rhom_poly = [
+        (sx(p["beta"]), sy(min(ymax, p["alpha_rhom"])))
+        for p in bnd
+        if p["alpha_rhom"] is not None and p["beta"] <= xmax
+    ]
+    if rhom_poly:
+        rhom_poly += [(sx(xmax), sy(ymax)), (rhom_poly[0][0], sy(ymax))]
+        c.polygon(rhom_poly, fill="#fecaca", opacity=0.45)
 
-    # Above alpha_Z2: deeper blue-red overlap tint (fails already via Z^2)
-    z2_poly = [(sx(p["beta"]), sy(min(ymax, p["alpha_Z2"]))) for p in bnd if p["beta"] <= xmax]
-    z2_poly += [(sx(xmax), sy(ymax)), (sx(xmin), sy(ymax))]
-    c.polygon(z2_poly, fill="#93c5fd", opacity=0.35)
+    # Above alpha_Z2: deeper blue-red overlap tint (Z^2 failure locus)
+    z2_poly = [
+        (sx(p["beta"]), sy(min(ymax, p["alpha_Z2"])))
+        for p in bnd
+        if p["alpha_Z2"] is not None and p["beta"] <= xmax
+    ]
+    if z2_poly:
+        z2_poly += [(sx(xmax), sy(ymax)), (z2_poly[0][0], sy(ymax))]
+        c.polygon(z2_poly, fill="#93c5fd", opacity=0.35)
 
     # Grid lines
     for xv in range(4, 21, 2):
@@ -547,14 +560,15 @@ def build_fig3(data: dict, fig_dir: Path):
     c.line(sx(4), sy(8), sx(20), sy(40), stroke="#6b7280", width=1.1, dash="4 3")
     c.text(sx(19.5), sy(40.8), "\u03b1 = 2\u03b2", size=9.5, color="#4b5563", anchor="end")
 
-    # Boundary curves clipped cleanly to top border y = ymax
+    # Boundary curves clipped cleanly to top border y = ymax (skip None points)
     def clip_curve(key):
         pts_out = []
-        for i, p in enumerate(bnd):
+        valid_bnd = [p for p in bnd if p[key] is not None]
+        for i, p in enumerate(valid_bnd):
             b_cur, a_cur = p["beta"], p[key]
             if a_cur <= ymax:
-                if i > 0 and bnd[i - 1][key] > ymax:
-                    b_prev, a_prev = bnd[i - 1]["beta"], bnd[i - 1][key]
+                if i > 0 and valid_bnd[i - 1][key] > ymax:
+                    b_prev, a_prev = valid_bnd[i - 1]["beta"], valid_bnd[i - 1][key]
                     t = (ymax - a_prev) / (a_cur - a_prev)
                     b_cross = b_prev + t * (b_cur - b_prev)
                     pts_out.append((sx(b_cross), sy(ymax)))
@@ -582,21 +596,21 @@ def build_fig3(data: dict, fig_dir: Path):
         c.circle(sx(b_v), sy(a_v), 4.2, fill=col, stroke="#ffffff", stroke_width=1.0)
         c.text(sx(b_v) + dx, sy(a_v) + dy, lbl, size=9.5, color=col, bold=True)
 
-    c.text(sx(6.0) + 6, sy(12.0) + 3, "(12, 6) [pass]", size=9.2, color="#047857", bold=True)
-    c.text(sx(6.0) + 6, sy(24.0) + 3, "(24, 6) [pass]", size=9.0, color="#047857")
+    c.text(sx(6.0) + 6, sy(12.0) + 3, "(12, 6)", size=9.0, color="#047857", bold=True)
+    c.text(sx(6.0) + 6, sy(24.0) + 3, "(24, 6)", size=9.0, color="#047857", bold=True)
 
-    # Region labels (zero overlap with legend or curves!)
-    c.text_rich(sx(9.1), sy(15.2), [("V", "it"), ("\u03b1,\u03b2", "sub"), (" > 1", "n")], size=11, color="#065f46", anchor="middle", bold=True)
-    c.text_rich(sx(9.1), sy(12.4), [("(A", "n"), ("2", "sub"), (" optimal at ", "n"), ("V", "it"), (" = 1)", "n")], size=9.2, color="#065f46", anchor="middle")
-    c.text_rich(sx(13.5), sy(36.0), [("V", "it"), ("\u03b1,\u03b2", "sub"), (" < 1  (Conjecture 1 & criterion FAIL)", "n")], size=10.5, color="#1e3a8a", anchor="middle", bold=True)
+    # Region labels (zero overlap with legend or curves)
+    c.text(sx(10.2), sy(16.0), "Exploratory region", size=10.0, color="#065f46", anchor="middle", bold=True)
+    c.text(sx(10.2), sy(13.4), "(green dots: B\u00e9termin 2023)", size=8.3, color="#065f46", anchor="middle")
+    c.text_rich(sx(13.5), sy(36.0), [("V", "it"), ("\u03b1,\u03b2", "sub"), (" < 1  (Criterion ", "n"), ("V", "it"), ("\u03b1,\u03b2", "sub"), (" \u2265 1 FAILS)", "n")], size=10.2, color="#1e3a8a", anchor="middle", bold=True)
     c.text_rich(sx(13.5), sy(33.2), [("Z", "n"), ("2", "sup"), (" and rhombic lattices beat A", "n"), ("2", "sub"), (" at ", "n"), ("V", "it"), (" = 1", "n")], size=9.4, color="#1e3a8a", anchor="middle")
     c.text(sx(15.0), sy(8.8), "Unphysical (\u03b1 \u2264 \u03b2)", size=10, color="#4b5563", anchor="middle")
 
-    # Mark s_global on diagonal (label cleanly BELOW the diagonal in the gray area with leader tick)
-    s_glob = data["theorem3"]["s_global"]
-    c.circle(sx(s_glob), sy(s_glob), 4.0, fill="#b91c1c", stroke="#ffffff", stroke_width=1.0)
-    c.line(sx(s_glob), sy(s_glob) + 4, sx(s_glob) + 6, sy(s_glob) + 17, stroke="#991b1b", width=0.9)
-    c.text_rich(sx(s_glob) + 8, sy(s_glob) + 24, [("s", "it"), ("global", "sub"), (" = 14.89", "n")], size=9.0, color="#991b1b", anchor="start", bold=True)
+    # Mark s_arc on diagonal cleanly below the diagonal
+    s_arc = obs["s_arc"]
+    c.circle(sx(s_arc), sy(s_arc), 4.0, fill="#b91c1c", stroke="#ffffff", stroke_width=1.0)
+    c.line(sx(s_arc), sy(s_arc) + 4, sx(s_arc) + 6, sy(s_arc) + 17, stroke="#991b1b", width=0.9)
+    c.text_rich(sx(s_arc) + 8, sy(s_arc) + 24, [("s", "it"), ("arc", "sub"), (" \u2248 14.89", "n")], size=9.0, color="#991b1b", anchor="start", bold=True)
 
     # Frame & ticks
     c.rect(ml, mt, pw, ph, stroke="#111827", stroke_width=1.2)
@@ -608,17 +622,17 @@ def build_fig3(data: dict, fig_dir: Path):
             c.line(ml - 5, sy(yv), ml, sy(yv), stroke="#111827", width=1.0)
             c.text(ml - 9, sy(yv) + 3.5, str(yv), size=10.5, anchor="end")
 
-    # Legend (top-right inside, completely clear of all labels!)
-    lx, ly, lw, lh = sx(11.7), mt + 10, 212, 52
+    # Legend (top-right inside)
+    lx, ly, lw, lh = sx(11.4), mt + 10, 224, 52
     c.rect(lx, ly, lw, lh, fill="#ffffff", stroke="#374151", stroke_width=0.9, opacity=0.96)
     c.line(lx + 10, ly + 17, lx + 34, ly + 17, stroke="#b91c1c", width=2.4)
-    c.text_rich(lx + 42, ly + 21, [("Rhombic failure: min ", "n"), ("Q", "it"), (" = \u03b1/\u03b2", "n")], size=9.5)
+    c.text_rich(lx + 42, ly + 21, [("Rhombic-arc scan: ", "n"), ("Q", "it"), ("arc", "sub"), (" = \u03b1/\u03b2", "n")], size=9.3)
     c.line(lx + 10, ly + 36, lx + 34, ly + 36, stroke="#1d4ed8", width=2.2, dash="7 3")
-    c.text_rich(lx + 42, ly + 40, [("Square failure: ", "n"), ("Q", "it"), ("(Z", "n"), ("2", "sup"), (") = \u03b1/\u03b2", "n")], size=9.5)
+    c.text_rich(lx + 42, ly + 40, [("Square lattice: ", "n"), ("Q", "it"), ("(Z", "n"), ("2", "sup"), (") = \u03b1/\u03b2", "n")], size=9.3)
 
     c.text(ml + pw / 2, H - 14, "Attractive exponent \u03b2", size=12, anchor="middle", bold=True)
     c.text(20, mt + ph / 2, "Repulsive exponent \u03b1", size=12, anchor="middle", bold=True, rotate=-90)
-    c.text_rich(ml + pw / 2, 22, [("Failure Phase Diagram of B\u00e9termin's Quotient Criterion ", "n"), ("Q", "it"), ("\u03b1,\u03b2", "sub"), ("(", "n"), ("L", "it"), (") > \u03b1/\u03b2", "n")], size=12.2, anchor="middle", bold=True)
+    c.text_rich(ml + pw / 2, 22, [("Failure Diagram of the Quotient Criterion ", "n"), ("Q", "it"), ("\u03b1,\u03b2", "sub"), ("(", "n"), ("L", "it"), (") \u2265 \u03b1/\u03b2 (", "n"), ("V", "it"), ("\u03b1,\u03b2", "sub"), (" \u2265 1)", "n")], size=11.8, anchor="middle", bold=True)
 
     c.save(fig_dir / "fig3_phase_diagram.svg", fig_dir / "fig3_phase_diagram.pdf")
 

@@ -151,7 +151,7 @@ def build_html_and_pdf():
     body = re.search(r"\\begin\{document\}(.*)\\end\{document\}", tex, re.S).group(1)
     # Strip LaTeX comments (lines or trailing % not preceded by \)
     body = re.sub(r"(?<!\\)%[^\n]*", "", body)
-    body = body.replace("\\maketitle", "")
+    body = body.replace("\\maketitle", "").replace("\\FloatBarrier", "")
     body = re.sub(r"\\bibliographystyle\{[^}]+\}", "", body)
     body = re.sub(r"\\bibliography\{[^}]+\}", "", body)
 
@@ -237,11 +237,12 @@ def build_html_and_pdf():
         "proposition": "Proposition",
         "corollary": "Corollary",
         "conjecture": "Conjecture",
+        "remark": "Remark",
     }
     thm_idx = {k: 0 for k in thm_titles}
     out = []
     pos = 0
-    pat_thm = re.compile(r"\\begin\{(theorem|lemma|proposition|corollary|conjecture)\}")
+    pat_thm = re.compile(r"\\begin\{(theorem|lemma|proposition|corollary|conjecture|remark)\}")
     while True:
         m = pat_thm.search(body, pos)
         if not m:
@@ -424,7 +425,7 @@ def build_html_and_pdf():
         )
     body = "".join(out)
 
-    # 8. Lists
+    # 8. Lists (bottom-up replacement to support nested itemize/enumerate cleanly)
     def repl_list(m):
         items = re.split(r"\\item\b", m.group(2))
         lis = []
@@ -437,7 +438,12 @@ def build_html_and_pdf():
                 lis.append(f"<li>{it}</li>")
         return f"<ul>{''.join(lis)}</ul>"
 
-    body = re.sub(r"\\begin\{(itemize|enumerate)\}(.*?)\\end\{\1\}", repl_list, body, flags=re.S)
+    pat_inner_list = re.compile(
+        r"\\begin\{(itemize|enumerate)\}((?:(?!\\begin\{(?:itemize|enumerate)\}).)*?)\\end\{\1\}",
+        flags=re.S,
+    )
+    while pat_inner_list.search(body):
+        body = pat_inner_list.sub(repl_list, body)
 
     # 9. Resolve all \ref and \eqref AFTER all labels are collected
     body = re.sub(r"\\eqref\{([^}]+)\}", lambda m: f"({label_map.get(m.group(1), '?')})", body)
@@ -454,13 +460,6 @@ def build_html_and_pdf():
                 r"\[\begin{aligned}"
                 r"\Delta_{\mathbb{H}} \mathcal{F}_s(L_z) &= (s\partial_s - 1)\!\left(\frac{s(s-2)}{4}\zeta_{L_z}(s)\right) \\"
                 r"&= \frac{s^2}{4}\Bigl(\zeta_{L_z}(s) + (s-2)\partial_s\zeta_{L_z}(s)\Bigr) = \frac{s^2}{4}{\sum}'_{p \in L_z} \frac{1 - (s-2)\log|p|}{|p|^s},"
-                r"\end{aligned}\]"
-            )
-        if r"H(15.88472999430674)" in s:
-            s = (
-                r"\[\begin{aligned}"
-                r"H(15.88472999430674) &\in [3.539\times 10^{-15},\, 3.913\times 10^{-15}] > 0, \\"
-                r"H(15.88472999430679) &\in [-3.279\times 10^{-15},\, -2.905\times 10^{-15}] < 0,"
                 r"\end{aligned}\]"
             )
         math_blocks.append(s)
